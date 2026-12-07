@@ -2,16 +2,6 @@
   "note": "Recurring events that have no machine-readable source. This is the only file you edit by hand, and only when a series starts, stops, or changes time. dow: 0=Sun. nth: which occurrences in the month, e.g. [1,3] for first and third. until: last date inclusive, omit for open-ended. url is fixed; urlPattern substitutes {YMD} with that day's YYYYMMDD.",
   "rules": [
     {
-      "id": "sfpark-toddler-tuesday",
-      "title": "Toddler Tuesday",
-      "venue": "Salesforce Park · Main Plaza",
-      "kind": "music",
-      "dow": 2,
-      "at": "10:00",
-      "mins": 60,
-      "url": "https://www.tjpa.org/salesforce-transit-center/activities"
-    },
-    {
       "id": "sfpark-family-storytime",
       "title": "Family Storytime",
       "venue": "Salesforce Park · Main Plaza",
@@ -23,14 +13,15 @@
       "url": "https://www.tjpa.org/salesforce-transit-center/activities"
     },
     {
+      "_comment": "Free outdoor music for ages 1-4. TJPA lists it as ongoing, Thursdays 10-10:45am; The East Cut's event calendar lists dates through Jun 3, 2027 (checked Dec 7, 2026).",
       "id": "sfpark-jamaroo",
-      "title": "JAMaROO Kids",
+      "title": "Toddler Thursday (JAMaROO Kids)",
       "venue": "Salesforce Park · Main Plaza",
       "kind": "music",
       "dow": 4,
       "at": "10:00",
       "mins": 45,
-      "until": "2026-10-30",
+      "until": "2027-06-03",
       "url": "https://www.tjpa.org/salesforce-transit-center/activities"
     },
     {
