@@ -1016,6 +1016,17 @@ window.mpgForms = (function () {
           </div>
         </form>
 
+        <script>
+        (function () {
+          var msg = document.getElementById('mpgc-message');
+          if (!msg) return;
+          var hints = { 'Business': "Tell us about your business and what you're hoping to achieve. We'll send you our sponsorship packet." };
+          document.querySelectorAll('input[name="q21_imReaching"]').forEach(function (r) {
+            r.addEventListener('change', function () { msg.placeholder = hints[r.value] || ''; });
+          });
+        })();
+        </script>
+
         <div class="mpgc-success">
           <h3>Thanks — we've got it! 👋</h3>
           <p>We'll be in touch soon. In the meantime, feel free to email <a class="js-email" href="#contact" data-u="hello" data-d="mandarinplaygroup.com">hello [at] mandarinplaygroup.com</a>.</p>
