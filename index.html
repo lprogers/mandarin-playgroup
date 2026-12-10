@@ -414,6 +414,7 @@
       <a href="#events">Playdates</a>
       <a href="#newsletter">Join the community</a>
       <a href="#contact">Contact</a>
+      <a href="/?as=sponsor#contact" class="js-sponsor-link">Partner with us</a>
       <a href="#about">About</a>
       <a href="/calendar">Calendar</a>
     </div>
@@ -941,6 +942,7 @@ window.mpgForms = (function () {
     <div class="contact-card">
       <h2>Get in touch 👋</h2>
       <p>Questions about the group, an idea for a playground, or a partnership inquiry — parents, brands, venues, and press are all welcome.</p>
+      <p><strong>Businesses:</strong> ask about sponsoring a playdate, and we'll send you our sponsorship packet.</p>
 
       <style>
         .mpgc-form-card { max-width: 620px; width: 100%; margin: 0 auto; text-align: left; background: #FFFFFF; border-radius: 16px; padding: 32px 32px 28px; box-shadow: 0 2px 20px rgba(43, 43, 51, 0.06); }
@@ -982,12 +984,13 @@ window.mpgForms = (function () {
           <input type="text" name="website" value="" tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px;">
 
           <div class="mpgc-field" data-field="name">
-            <label class="mpgc-label" for="mpgc-name">Name</label>
-            <input class="mpgc-input" id="mpgc-name" name="q19_name" type="text">
+            <label class="mpgc-label" for="mpgc-name">Name <span class="req">*</span></label>
+            <input class="mpgc-input" id="mpgc-name" name="q19_name" type="text" autocomplete="name">
+            <div class="mpgc-error">Please enter your name.</div>
           </div>
 
           <div class="mpgc-field" data-field="email">
-            <label class="mpgc-label" for="mpgc-email">E-mail <span class="req">*</span></label>
+            <label class="mpgc-label" for="mpgc-email">Email <span class="req">*</span></label>
             <input class="mpgc-input" id="mpgc-email" name="q7_email" type="email">
             <div class="mpgc-error">Please enter a valid email.</div>
           </div>
@@ -996,9 +999,20 @@ window.mpgForms = (function () {
             <span class="mpgc-label">I'm reaching out as a</span>
             <div class="mpgc-chips">
               <label><input type="radio" name="q21_imReaching" value="Parent/Caregiver"><span class="mpgc-chip">Parent/Caregiver</span></label>
-              <label><input type="radio" name="q21_imReaching" value="Business"><span class="mpgc-chip">Business</span></label>
+              <label><input type="radio" name="q21_imReaching" value="Business"><span class="mpgc-chip">Business / Sponsor</span></label>
               <label><input type="radio" name="q21_imReaching" value="Press"><span class="mpgc-chip">Press</span></label>
               <label><input type="radio" name="q21_imReaching" value="Other"><span class="mpgc-chip">Other</span></label>
+            </div>
+          </div>
+
+          <div class="mpgc-biz" hidden>
+            <div class="mpgc-field">
+              <label class="mpgc-label" for="mpgc-biz-name">Business name</label>
+              <input class="mpgc-input" id="mpgc-biz-name" data-biz="name" type="text" autocomplete="organization">
+            </div>
+            <div class="mpgc-field">
+              <label class="mpgc-label" for="mpgc-biz-site">Website</label>
+              <input class="mpgc-input" id="mpgc-biz-site" data-biz="site" type="text" placeholder="yourbusiness.com" autocomplete="url">
             </div>
           </div>
 
@@ -1018,18 +1032,31 @@ window.mpgForms = (function () {
 
         <script>
         (function () {
+          var form = document.querySelector('#contact .mpgc-form');
           var msg = document.getElementById('mpgc-message');
-          if (!msg) return;
-          var hints = { 'Business': "Tell us about your business and what you're hoping to achieve. We'll send you our sponsorship packet." };
-          document.querySelectorAll('input[name="q21_imReaching"]').forEach(function (r) {
-            r.addEventListener('change', function () { msg.placeholder = hints[r.value] || ''; });
+          var biz = form && form.querySelector('.mpgc-biz');
+          if (!form || !msg) return;
+          var HINT = "Tell us about your business and what you're hoping to achieve. We'll send you our sponsorship packet.";
+          function update(v) {
+            var isBiz = v === 'Business';
+            msg.placeholder = isBiz ? HINT : '';
+            if (biz) biz.hidden = !isBiz;
+          }
+          form.querySelectorAll('input[name="q21_imReaching"]').forEach(function (r) {
+            r.addEventListener('change', function () { update(r.value); });
           });
+          // Sponsor links (?as=sponsor) open the form with Business / Sponsor selected.
+          if (/[?&]as=sponsor\b/.test(location.search)) {
+            var b = form.querySelector('input[name="q21_imReaching"][value="Business"]');
+            if (b) { b.checked = true; update('Business'); }
+          }
         })();
         </script>
 
         <div class="mpgc-success">
-          <h3>Thanks — we've got it! 👋</h3>
-          <p>We'll be in touch soon. In the meantime, feel free to email <a class="js-email" href="#contact" data-u="hello" data-d="mandarinplaygroup.com">hello [at] mandarinplaygroup.com</a>.</p>
+          <h3 class="mpgc-success-title">Thanks — we've got it! 👋</h3>
+          <p class="mpgc-success-biz" style="display:none">Thanks for your interest in sponsoring Mandarin Playgroup! You will be sent our sponsorship packet shortly.</p>
+          <p class="mpgc-success-default">We'll be in touch soon. In the meantime, feel free to email <a class="js-email" href="#contact" data-u="hello" data-d="mandarinplaygroup.com">hello [at] mandarinplaygroup.com</a>.</p>
         </div>
       </div>
 
@@ -1047,15 +1074,36 @@ window.mpgForms = (function () {
           button: form.querySelector('.mpgc-submit'),
           errorEl: form.querySelector('.mpgc-form-error'),
           validate: function () {
+            var name  = form.querySelector('[name="q19_name"]').value.trim();
             var email = form.querySelector('[name="q7_email"]').value.trim();
-            var msg   = form.querySelector('[name="q4_message4"]').value.trim();
+            var msgEl = form.querySelector('[name="q4_message4"]');
+            var msg   = msgEl.value.trim();
+            var nameOk  = name.length > 0;
             var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             var msgOk   = msg.length > 0;
+            setInvalid('name', !nameOk);
             setInvalid('email', !emailOk);
             setInvalid('message', !msgOk);
-            return emailOk && msgOk;
+            if (!(nameOk && emailOk && msgOk)) return false;
+            // Business name and website ride along at the top of the message,
+            // so they reach Jotform without needing new form fields.
+            var role = form.querySelector('input[name="q21_imReaching"]:checked');
+            if (role && role.value === 'Business' && !/^Business: /.test(msg)) {
+              var bn = form.querySelector('[data-biz="name"]').value.trim();
+              var bs = form.querySelector('[data-biz="site"]').value.trim();
+              var head = (bn ? 'Business: ' + bn + '\n' : '') + (bs ? 'Website: ' + bs + '\n' : '');
+              if (head) msgEl.value = head + '\n' + msg;
+            }
+            return true;
           },
           onSuccess: function () {
+            var role = form.querySelector('input[name="q21_imReaching"]:checked');
+            var isBiz = !!(role && role.value === 'Business');
+            if (isBiz) {
+              success.querySelector('.mpgc-success-biz').style.display = 'block';
+              success.querySelector('.mpgc-success-default').style.display = 'none';
+            }
+            try { window.mixpanel && window.mixpanel.track(isBiz ? 'sponsor_inquiry_submitted' : 'contact_form_submitted', { reaching_out_as: role ? role.value : 'unspecified' }); } catch (e) {}
             form.style.display = 'none';
             success.style.display = 'block';
           }
@@ -1112,7 +1160,7 @@ window.mpgForms = (function () {
     </div>
     <footer>
       <div>Mandarin Playgroup (San Francisco) · Playdates, but in Mandarin</div>
-      <div>Brands &amp; venues: <a href="#contact">partner with us</a> · <a href="#press">Press</a></div>
+      <div>Brands &amp; venues: <a href="/?as=sponsor#contact">partner with us</a> · <a href="#press">Press</a></div>
       <div><a href="https://www.instagram.com/mandarinplaygroup/" target="_blank" rel="noopener">Instagram</a></div>
     </footer>
   </section>
