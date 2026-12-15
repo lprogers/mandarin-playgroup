@@ -30,6 +30,7 @@ const PRIORITY = {
   manual: 0,
   'manual-fallback': 0,
   extra: 0,
+  curated: 1,
   sfpl: 1,
   recurring: 2,
   'chinese-culture': 3,

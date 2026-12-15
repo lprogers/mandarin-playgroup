@@ -2643,6 +2643,17 @@
       "source": "sfpl"
     },
     {
+      "id": "cny-2027-flower-fair-sat",
+      "title": "Chinese New Year Flower Market Fair",
+      "venue": "Chinatown · Grant Ave, Clay St to Broadway",
+      "start": "2027-01-30T10:00:00-08:00",
+      "end": "2027-01-30T18:00:00-08:00",
+      "url": "https://chineseparade.com/flowermarketfair/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
+    },
+    {
       "id": "sfpl-storytime-families-2-2027-01-30",
       "kind": "library",
       "title": "Storytime: For Families",
@@ -2685,6 +2696,17 @@
       "url": "https://sfpl.org/events/2027/01/30/storytime-families-3",
       "cultural": null,
       "source": "sfpl"
+    },
+    {
+      "id": "cny-2027-flower-fair-sun",
+      "title": "Chinese New Year Flower Market Fair",
+      "venue": "Chinatown · Grant Ave, Clay St to Broadway",
+      "start": "2027-01-31T09:00:00-08:00",
+      "end": "2027-01-31T18:00:00-08:00",
+      "url": "https://chineseparade.com/flowermarketfair/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
     },
     {
       "id": "sfpl-storytime-families-0-2027-02-01",
@@ -2852,6 +2874,39 @@
       "source": "recurring"
     },
     {
+      "id": "cny-2027-street-fair-sat",
+      "title": "Chinese New Year Community Street Fair",
+      "venue": "Chinatown · Grant Ave, California St to Broadway",
+      "start": "2027-02-20T10:00:00-08:00",
+      "end": "2027-02-20T16:30:00-08:00",
+      "url": "https://chineseparade.com/communityfair/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
+    },
+    {
+      "id": "cny-2027-parade",
+      "title": "Chinese New Year Parade",
+      "venue": "Starts at 2nd St & Market St · ends in Chinatown at Kearny St & Columbus Ave",
+      "start": "2027-02-20T17:15:00-08:00",
+      "end": "2027-02-20T19:45:00-08:00",
+      "url": "https://chineseparade.com/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
+    },
+    {
+      "id": "cny-2027-street-fair-sun",
+      "title": "Chinese New Year Community Street Fair",
+      "venue": "Chinatown · Grant Ave, California St to Broadway",
+      "start": "2027-02-21T09:00:00-08:00",
+      "end": "2027-02-21T17:00:00-08:00",
+      "url": "https://chineseparade.com/communityfair/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
+    },
+    {
       "id": "sfpark-jamaroo-20270225",
       "kind": "music",
       "title": "Toddler Thursday (JAMaROO Kids)",
@@ -2927,6 +2982,17 @@
       "url": "https://www.chasecenter.com/events/little-bears-music-class-20270305/",
       "cultural": null,
       "source": "recurring"
+    },
+    {
+      "id": "cny-2027-ymca-run",
+      "title": "Chinatown YMCA Chinese New Year Run (5K run/walk, 10K run)",
+      "venue": "Chinatown · starts at Grant Ave & Sacramento St · paid registration",
+      "start": "2027-03-07T08:00:00-08:00",
+      "end": "2027-03-07T09:20:00-08:00",
+      "url": "https://www.ymcasf.org/event/lny-run/",
+      "kind": "culture",
+      "cultural": "mandarin",
+      "source": "curated"
     },
     {
       "id": "sfpark-jamaroo-20270311",

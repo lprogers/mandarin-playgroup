@@ -254,6 +254,20 @@ async function main() {
     log(`culture      ${String(carried.length).padStart(4)} events CARRIED OVER — fetch failed`);
   }
 
+  // ── Hand-checked cultural events ─────────────────────────────────────
+  // data/cultural-events.json: festivals and parades confirmed on the
+  // organizer's own site. Always included until they're over. The dedupe pass
+  // below prefers these over the LLM-extracted copy of the same event.
+  try {
+    const curated = (readJson('data/cultural-events.json').events || [])
+      .filter((e) => new Date(e.end || e.start) >= today)
+      .map(({ _source, ...e }) => ({ ...e, kind: 'culture', cultural: 'mandarin', source: 'curated' }));
+    collected.push(...curated);
+    log(`curated      ${String(curated.length).padStart(4)} cultural events from data/cultural-events.json`);
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+
   // ── Family swim ────────────────────────────────────────────────────────
   // Not implemented. SF Rec & Park publishes pool schedules as per-pool PDFs
   // in DocumentCenter, with document IDs that change on every repost and
