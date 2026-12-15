@@ -46,26 +46,52 @@
     },
 
     {
-      "_comment": "North Beach Pool — warm pool, 86°F, good for small kids. Fall schedule, Sept 1 – Dec 12 2026, as given by the founder. SF Rec & Park publishes these as per-pool PDFs with no feed, so they are hand-maintained. The until date is a hard stop: these slots stop appearing on Dec 12 rather than going stale. The generator warns when a rule is within 14 days of expiring.",
-      "id": "nbpool-tue",
+      "_comment": "North Beach Pool — warm pool, 86°F, good for small kids. Winter holiday schedule, Dec 15 2026 – Jan 2 2027, from the Rec & Park PDF. Wed 10:30am is family swim on 12/23 and 12/30 only (SFUSD on 12/16). All city pools close at 5pm on 12/24 and 12/31 (hence nbpool-thu-holiday-eve) and all day 12/25 and 1/1. Hand-maintained: no feed. The until date is a hard stop; the generator warns when a rule is within 14 days of expiring.",
+      "id": "nbpool-tue-am",
+      "title": "Rec / Family Swim",
+      "venue": "North Beach Pool · warm pool, 86°F",
+      "kind": "swim",
+      "dow": 2,
+      "at": "10:30",
+      "mins": 90,
+      "from": "2026-12-15",
+      "until": "2027-01-02",
+      "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
+    },
+    {
+      "id": "nbpool-tue-pm",
       "title": "Rec / Family Swim",
       "venue": "North Beach Pool · warm pool, 86°F",
       "kind": "swim",
       "dow": 2,
       "at": "15:30",
       "mins": 120,
-      "until": "2026-12-12",
+      "from": "2026-12-15",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
-      "id": "nbpool-wed",
+      "id": "nbpool-wed-am",
       "title": "Rec / Family Swim",
       "venue": "North Beach Pool · warm pool, 86°F",
       "kind": "swim",
       "dow": 3,
-      "at": "17:30",
+      "at": "10:30",
       "mins": 60,
-      "until": "2026-12-12",
+      "from": "2026-12-23",
+      "until": "2027-01-02",
+      "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
+    },
+    {
+      "id": "nbpool-wed-pm",
+      "title": "Rec / Family Swim",
+      "venue": "North Beach Pool · warm pool, 86°F",
+      "kind": "swim",
+      "dow": 3,
+      "at": "16:00",
+      "mins": 150,
+      "from": "2026-12-15",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
@@ -74,9 +100,26 @@
       "venue": "North Beach Pool · warm pool, 86°F",
       "kind": "swim",
       "dow": 4,
-      "at": "16:00",
-      "mins": 90,
-      "until": "2026-12-12",
+      "at": "15:45",
+      "mins": 105,
+      "from": "2026-12-15",
+      "skip": [
+        "2026-12-24",
+        "2026-12-31"
+      ],
+      "until": "2027-01-02",
+      "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
+    },
+    {
+      "id": "nbpool-thu-holiday-eve",
+      "title": "Rec / Family Swim",
+      "venue": "North Beach Pool · warm pool, 86°F",
+      "kind": "swim",
+      "dow": 4,
+      "at": "15:45",
+      "mins": 75,
+      "from": "2026-12-24",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
@@ -87,7 +130,12 @@
       "dow": 5,
       "at": "09:00",
       "mins": 75,
-      "until": "2026-12-12",
+      "from": "2026-12-15",
+      "skip": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
@@ -96,9 +144,26 @@
       "venue": "North Beach Pool · warm pool, 86°F",
       "kind": "swim",
       "dow": 5,
-      "at": "17:30",
-      "mins": 90,
-      "until": "2026-12-12",
+      "at": "16:00",
+      "mins": 180,
+      "from": "2026-12-15",
+      "skip": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
+      "until": "2027-01-02",
+      "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
+    },
+    {
+      "id": "nbpool-sat-am",
+      "title": "Rec / Family Swim",
+      "venue": "North Beach Pool · warm pool, 86°F",
+      "kind": "swim",
+      "dow": 6,
+      "at": "09:00",
+      "mins": 120,
+      "from": "2026-12-15",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
@@ -109,7 +174,8 @@
       "dow": 6,
       "at": "12:00",
       "mins": 75,
-      "until": "2026-12-12",
+      "from": "2026-12-15",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     },
     {
@@ -120,7 +186,8 @@
       "dow": 6,
       "at": "15:30",
       "mins": 90,
-      "until": "2026-12-12",
+      "from": "2026-12-15",
+      "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
     }
   ]
