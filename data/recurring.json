@@ -32,6 +32,7 @@
       "dow": 5,
       "at": "10:00",
       "mins": 60,
+      "skip": ["2026-12-25", "2027-01-01"],
       "urlPattern": "https://www.chasecenter.com/events/little-bears-music-class-{YMD}/"
     },
     {
@@ -42,6 +43,7 @@
       "dow": 5,
       "at": "12:00",
       "mins": 60,
+      "skip": ["2026-12-25", "2027-01-01"],
       "urlPattern": "https://www.chasecenter.com/events/little-bears-music-class-{YMD}/"
     },
 
