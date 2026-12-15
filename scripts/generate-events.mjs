@@ -237,6 +237,21 @@ async function main() {
     log(`sfpl         ${String(carried.length).padStart(4)} events CARRIED OVER — fetch failed`);
   }
 
+  // SFPL's feed keeps weekly storytimes on holidays when every branch is
+  // closed. Drop them, whether freshly fetched or carried over.
+  try {
+    const closed = new Set(readJson('data/library-closures.json').dates || []);
+    const open = collected.filter((e) => !(e.source === 'sfpl' && closed.has(e.start.slice(0, 10))));
+    const dropped = collected.length - open.length;
+    if (dropped) {
+      collected.length = 0;
+      collected.push(...open);
+      log(`sfpl         ${String(dropped).padStart(4)} events dropped — library closed that day`);
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+
   // ── Chinese cultural events ──────────────────────────────────────────
   // LLM-extracted from a curated list of orgs' own event pages — see
   // sources/chinese-culture.mjs for why this doesn't use CSS selectors.

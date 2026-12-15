@@ -1,0 +1,4 @@
+{
+  "note": "Dates when every SF Public Library location is closed all day. SFPL's event feed still lists weekly storytimes on some holidays; the build drops any library event on these dates. Source: https://sfpl.org/about-us/days-closed (checked Dec 15, 2026).",
+  "dates": ["2027-01-01"]
+}
