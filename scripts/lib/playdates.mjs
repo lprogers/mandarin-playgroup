@@ -56,6 +56,10 @@ const SPECIALS = {
     label: 'Mandarin Music Class',
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="#4C9A6B" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3" fill="#4C9A6B"/><circle cx="17.5" cy="15" r="3" fill="#4C9A6B"/></svg>',
   },
+  nightout: {
+    label: 'Parents only',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="#E8553D"/><path d="M12 13v7M8 20.5h8" fill="none" stroke="#2B2B33" stroke-width="2" stroke-linecap="round"/></svg>',
+  },
 };
 
 // Upcoming cards carry no description: the drop-in note (and "look for the
@@ -79,7 +83,13 @@ function cardHtml(e, i, { past = false } = {}) {
   const when = `${weekday(e.start)}, ${LONG_MON[mo - 1]} ${d} · ${clock(e.start)}` +
     (e.end ? ` – ${clock(e.end)}` : '');
   const evening = hh >= 16;
-  const desc = past ? (evening ? EVENING_RECAP : DAYTIME_RECAP) : '';
+  // Parents-only events are headed by their own title, not "<place> playdate".
+  const own = Boolean(e.parentsOnly);
+  const heading = own ? e.title : shortVenue + (isPlace(shortVenue) ? ' playdate' : '');
+  const showVenue = own || isPlace(e.venue);
+  const desc = past
+    ? (own ? 'Thanks to everyone who came out!' : evening ? EVENING_RECAP : DAYTIME_RECAP)
+    : (own && e.blurb ? esc(e.blurb) : '');
   const sp = SPECIALS[e.special] || null;
   const cardClass = (past ? 'card card--past' : 'card') + (sp ? ' card--special' : '');
   const cta = past ? 'See details →' : 'RSVP →';
@@ -89,8 +99,8 @@ ${sp ? `  <div class="special-badge">${STAR} Special event</div>\n` : ''}  <div 
   <svg class="card-doodle" viewBox="0 0 120 56" aria-hidden="true">
     ${DOODLES[i % DOODLES.length]}
   </svg>
-  <h3>${esc(shortVenue)}${isPlace(shortVenue) ? ' playdate' : ''}</h3>
-${isPlace(e.venue) ? `  <div class="where">${esc(e.venue)}</div>` : past ? '' : '  <div class="where">Location shared once you RSVP</div>'}
+  <h3>${esc(heading)}</h3>
+${showVenue ? `  <div class="where">${esc(e.venue)}</div>` : past ? '' : '  <div class="where">Location shared once you RSVP</div>'}
   <div class="when">${when}</div>
 ${sp ? `  <div class="activity">${sp.icon} ${sp.label}</div>\n` : ''}${desc ? `  <p class="desc">${desc}</p>\n` : ''}  <a class="rsvp" href="${esc(e.url)}" target="_blank" rel="noopener">${cta}</a>
 </article>`;

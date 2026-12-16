@@ -643,6 +643,40 @@
   {
     "@context": "https://schema.org",
     "@type": "Event",
+    "name": "Parents’ Night Out: The Golden Girls Live!",
+    "startDate": "2026-12-18T19:30:00-08:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+      "@type": "Place",
+      "name": "Curran Theatre",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      }
+    },
+    "url": "https://partiful.com/e/vggS5GwrQUggmfgncTJa",
+    "organizer": {
+      "@type": "Organization",
+      "name": "Mandarin Playgroup",
+      "url": "https://mandarinplaygroup.com/"
+    },
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://partiful.com/e/vggS5GwrQUggmfgncTJa",
+      "validFrom": "2026-12-15T20:00:00.000Z"
+    },
+    "description": "A night out for Mandarin Playgroup parents. Drinks and mingling from 6:30 PM, show at 7:30 PM. A limited number of free tickets for Mandarin Playgroup families, first come, first served."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
     "name": "Rec / Family Swim",
     "startDate": "2026-12-19T09:00:00-08:00",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -2831,7 +2865,7 @@
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://partiful.com/e/lkvIliwR5q9GCxsjYoTq",
-      "validFrom": "2026-12-15T22:00:14.656Z"
+      "validFrom": "2026-12-15T20:00:00.000Z"
     },
     "description": "A free, parent-led Mandarin playdate at a San Francisco playground. Kids hear and speak Mandarin with other children. No Mandarin fluency required."
   },
@@ -4126,7 +4160,7 @@
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://partiful.com/e/BjPu0VmCX0cVDMJLSf2V",
-      "validFrom": "2026-12-15T22:00:14.656Z"
+      "validFrom": "2026-12-15T20:00:00.000Z"
     },
     "description": "A free, parent-led Mandarin playdate at a San Francisco playground. Kids hear and speak Mandarin with other children. No Mandarin fluency required."
   },
@@ -5101,7 +5135,7 @@
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://partiful.com/e/SFcu8xVjNYvz0T7N4D3T",
-      "validFrom": "2026-12-15T22:00:14.656Z"
+      "validFrom": "2026-12-15T20:00:00.000Z"
     },
     "description": "A free, parent-led Mandarin playdate at a San Francisco playground. Kids hear and speak Mandarin with other children. No Mandarin fluency required."
   }
@@ -5666,6 +5700,7 @@ body{
     <li><strong>1:15 PM–1:45 PM</strong> — <a href="https://sfpl.org/events/2026/12/18/storytime-families" rel="noopener">Storytime: For Families</a><span class="mpgcal-lvenue">Golden Gate Valley Branch Library</span></li>
     <li><strong>3:00 PM–3:30 PM</strong> — <a href="https://sfpl.org/events/2026/12/18/storytime-preschoolers" rel="noopener">Storytime: For Preschoolers</a><span class="mpgcal-lvenue">Marina Branch Library</span></li>
     <li><strong>4:00 PM–7:00 PM</strong> — <a href="https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218" rel="noopener">Rec / Family Swim</a><span class="mpgcal-lvenue">North Beach Pool · warm pool, 86°F</span></li>
+    <li><strong>7:30 PM</strong> — <a href="https://partiful.com/e/vggS5GwrQUggmfgncTJa" rel="noopener">Parents’ Night Out: The Golden Girls Live!</a><span class="mpgcal-lvenue">Curran Theatre</span></li>
   </ul>
   <h3 class="mpgcal-lday">Saturday, December 19</h3>
   <ul class="mpgcal-llist">
@@ -6058,6 +6093,7 @@ document.addEventListener("DOMContentLoaded", function(){
           venue:feed[i].venue || "",
           url:safeUrl(feed[i].url),
           lantern:feed[i].cultural === "mandarin",
+          parentsOnly:!!feed[i].parentsOnly,
           id:feed[i].id || "", startIso:feed[i].start, endIso:feed[i].end || ""
         });
       }
@@ -6122,6 +6158,7 @@ document.addEventListener("DOMContentLoaded", function(){
      and our playgroups are free; Rec & Park swim charges admission). */
   function tagsFor(ev){
     var t = [];
+    if(ev.parentsOnly) t.push(["Parents only","lang"]);
     if(ev.lantern){
       if(!/cantonese/i.test(ev.name) && (ev.kind === "playgroup" || /mandarin/i.test(ev.name))) t.push(["Mandarin","lang"]);
     }
@@ -6259,7 +6296,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var now = Date.now(), best = null;
     for(var i=0;i<feed.length;i++){
       var f = feed[i];
-      if(f.kind !== "playgroup") continue;
+      if(f.kind !== "playgroup" || f.parentsOnly) continue;
       var st = new Date(f.start).getTime(), en = f.end ? new Date(f.end).getTime() : st+3*3600000;
       if(isNaN(st) || en < now) continue;
       if(!best || st < new Date(best.start).getTime()) best = f;

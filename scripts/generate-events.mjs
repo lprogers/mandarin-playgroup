@@ -197,10 +197,26 @@ async function main() {
     if (err.code !== 'ENOENT') log(`extra-playgroups.json skipped: ${err.message}`);
   }
 
+  // Parents-only events (e.g. a night out) aren't playdates. Their details in
+  // data/extra-playgroups.json replace the Partiful profile's version, which
+  // would otherwise be labelled as a kids' playdate.
+  let parentsOnly = new Map();
+  try {
+    parentsOnly = new Map((readJson('data/extra-playgroups.json').events || [])
+      .filter((e) => e.parentsOnly).map((e) => [e.url, e]));
+  } catch (err) {
+    if (err.code !== 'ENOENT') log(`parents-only details skipped: ${err.message}`);
+  }
+  const applyParentsOnly = (e) => {
+    const own = e.kind === 'playgroup' && parentsOnly.get(e.url);
+    if (own) Object.assign(e, own, { cultural: null });
+  };
+  collected.forEach(applyParentsOnly);
+
   // Special-event tags (storytime, music class) for the homepage badge.
   // data/special-events.json maps a Partiful URL to a key; it wins over
   // anything detected from the Partiful title. Unknown keys are ignored.
-  const SPECIAL_KEYS = new Set(['storytime', 'music']);
+  const SPECIAL_KEYS = new Set(['storytime', 'music', 'nightout']);
   let specialByUrl = {};
   try {
     specialByUrl = readJson('data/special-events.json').events || {};
@@ -373,6 +389,7 @@ async function main() {
   let pastPlaygroups = null;
   try {
     pastPlaygroups = await fetchPastPlaygroups({ log });
+    pastPlaygroups.forEach(applyParentsOnly);
     pastPlaygroups.forEach(tagSpecial);
     log(`past playgroups ${String(pastPlaygroups.length).padStart(4)} events`);
   } catch (err) {
