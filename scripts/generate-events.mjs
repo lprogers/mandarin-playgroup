@@ -65,7 +65,7 @@ function validate(events) {
     if (!e.start || isNaN(new Date(e.start))) problems.push(`bad start: ${where}`);
     if (e.end && isNaN(new Date(e.end))) problems.push(`bad end: ${where}`);
     if (e.url && !/^https?:\/\//i.test(e.url)) problems.push(`non-http url: ${where}`);
-    if (!['playgroup', 'library', 'swim', 'music', 'culture'].includes(e.kind)) {
+    if (!['playgroup', 'library', 'swim', 'music', 'culture', 'family'].includes(e.kind)) {
       problems.push(`unknown kind "${e.kind}": ${where}`);
     }
   }
@@ -295,6 +295,20 @@ async function main() {
       .map(({ _source, ...e }) => ({ ...e, kind: 'culture', cultural: 'mandarin', source: 'curated' }));
     collected.push(...curated);
     log(`curated      ${String(curated.length).padStart(4)} cultural events from data/cultural-events.json`);
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+
+  // ── Hand-checked family events ───────────────────────────────────────
+  // data/family-events.json: museum family days, kids' shows and citywide
+  // festivals, each confirmed on the organizer's own page. Shown under
+  // "Museums & shows". Always included until they're over.
+  try {
+    const family = (readJson('data/family-events.json').events || [])
+      .filter((e) => new Date(e.end || e.start) >= today)
+      .map(({ _source, ...e }) => ({ ...e, kind: 'family', cultural: e.cultural || null, source: 'family' }));
+    collected.push(...family);
+    log(`family       ${String(family.length).padStart(4)} events from data/family-events.json`);
   } catch (err) {
     if (err.code !== 'ENOENT') throw err;
   }

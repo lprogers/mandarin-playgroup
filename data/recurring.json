@@ -48,6 +48,29 @@
     },
 
     {
+      "_comment": "Weekly Sunday family programming from 10:30am: drop-in art activities, storytelling, performances; lineup varies by week. Listed on calendar.asianart.org on consecutive Sundays (checked Dec 20, 2026). Museum admission; free on first Sundays. End time is when drop-in art activities have run in past listings.",
+      "id": "aam-sundays",
+      "title": "Sundays at the Asian Art Museum (family art-making & stories)",
+      "venue": "Asian Art Museum · 200 Larkin St",
+      "kind": "family",
+      "dow": 0,
+      "at": "10:30",
+      "mins": 330,
+      "url": "https://calendar.asianart.org/"
+    },
+    {
+      "_comment": "Free general admission every Saturday for Bay Area residents, with family art-making and gallery activities. FAMSF lists it as ongoing, Sat 9:30am-5:15pm (checked Dec 20, 2026).",
+      "id": "legion-free-saturdays",
+      "title": "Free Saturday at the Legion of Honor (Bay Area residents)",
+      "venue": "Legion of Honor · 100 34th Ave",
+      "kind": "family",
+      "dow": 6,
+      "at": "09:30",
+      "mins": 465,
+      "url": "https://www.famsf.org/calendar"
+    },
+
+    {
       "_comment": "North Beach Pool — warm pool, 86°F, good for small kids. Winter holiday schedule, Dec 15 2026 – Jan 2 2027, from the Rec & Park PDF. Wed 10:30am is family swim on 12/23 and 12/30 only (SFUSD on 12/16). All city pools close at 5pm on 12/24 and 12/31 (hence nbpool-thu-holiday-eve) and all day 12/25 and 1/1. Hand-maintained: no feed. The until date is a hard stop; the generator warns when a rule is within 14 days of expiring.",
       "id": "nbpool-tue-am",
       "title": "Rec / Family Swim",

@@ -1,0 +1,185 @@
+{
+  "note": "Hand-checked, dated one-off family events (museum family days, kids' shows, citywide festivals) that always appear on the calendar under \"Museums & shows\". Merged in on every build; past entries drop off automatically. Add an event only once its organizer has published a date AND start time. One entry per showtime. Remove an entry if it is cancelled. Chinese cultural events go in data/cultural-events.json instead.",
+  "events": [
+    {
+      "_source": "mfdpsf.org/?p=383: Dec 20 shows at 11am, 1:30pm, 4pm; 50-minute show (checked Dec 20, 2026)",
+      "id": "nutcracker-sweets-2026-12-20-1100",
+      "title": "Nutcracker Sweets (50-min Nutcracker for young kids)",
+      "venue": "Cowell Theater · Fort Mason Center",
+      "start": "2026-12-20T11:00:00-08:00",
+      "end": "2026-12-20T11:50:00-08:00",
+      "url": "https://mfdpsf.org/?p=383"
+    },
+    {
+      "id": "nutcracker-sweets-2026-12-20-1330",
+      "title": "Nutcracker Sweets (50-min Nutcracker for young kids)",
+      "venue": "Cowell Theater · Fort Mason Center",
+      "start": "2026-12-20T13:30:00-08:00",
+      "end": "2026-12-20T14:20:00-08:00",
+      "url": "https://mfdpsf.org/?p=383"
+    },
+    {
+      "id": "nutcracker-sweets-2026-12-20-1600",
+      "title": "Nutcracker Sweets (50-min Nutcracker for young kids)",
+      "venue": "Cowell Theater · Fort Mason Center",
+      "start": "2026-12-20T16:00:00-08:00",
+      "end": "2026-12-20T16:50:00-08:00",
+      "url": "https://mfdpsf.org/?p=383"
+    },
+    {
+      "_source": "dance-along-nutcracker.sfprideband.org: Sun Dec 20, 2026 at 11am and 3pm, YBCA Forum; past shows ran 2 hours (checked Dec 20, 2026)",
+      "id": "dance-along-nutcracker-2026-12-20-1100",
+      "title": "Dance-Along Nutcracker: A Dance-Along Toy Story",
+      "venue": "YBCA Forum · 701 Mission St",
+      "start": "2026-12-20T11:00:00-08:00",
+      "end": "2026-12-20T13:00:00-08:00",
+      "url": "https://dance-along-nutcracker.sfprideband.org/"
+    },
+    {
+      "id": "dance-along-nutcracker-2026-12-20-1500",
+      "title": "Dance-Along Nutcracker: A Dance-Along Toy Story",
+      "venue": "YBCA Forum · 701 Mission St",
+      "start": "2026-12-20T15:00:00-08:00",
+      "end": "2026-12-20T17:00:00-08:00",
+      "url": "https://dance-along-nutcracker.sfprideband.org/"
+    },
+    {
+      "_source": "P.L.A.Y. Theatre Company: Dec 5-20, 2026, Sat & Sun 10:30am and 2pm, Ray of Light Barbary Stage. End time is an estimate (checked Dec 20, 2026)",
+      "id": "play-pigeon-2026-12-20-1030",
+      "title": "Pigeon Gets a Big Time Holiday Extravaganza (P.L.A.Y. Theatre)",
+      "venue": "Barbary Stage · 215 Jackson St",
+      "start": "2026-12-20T10:30:00-08:00",
+      "end": "2026-12-20T11:30:00-08:00",
+      "url": "https://www.playtheatreco.org/"
+    },
+    {
+      "id": "play-pigeon-2026-12-20-1400",
+      "title": "Pigeon Gets a Big Time Holiday Extravaganza (P.L.A.Y. Theatre)",
+      "venue": "Barbary Stage · 215 Jackson St",
+      "start": "2026-12-20T14:00:00-08:00",
+      "end": "2026-12-20T15:00:00-08:00",
+      "url": "https://www.playtheatreco.org/"
+    },
+    {
+      "_source": "exploratorium.edu/visit/calendar: Dec 20, 12-1pm and 2-3pm (checked Dec 20, 2026)",
+      "id": "exploratorium-storytime-glow-2026-12-20-1200",
+      "title": "Storytime Science for Kids: Glow",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2026-12-20T12:00:00-08:00",
+      "end": "2026-12-20T13:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    },
+    {
+      "id": "exploratorium-storytime-glow-2026-12-20-1400",
+      "title": "Storytime Science for Kids: Glow",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2026-12-20T14:00:00-08:00",
+      "end": "2026-12-20T15:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    },
+    {
+      "_source": "exploratorium.edu/visit/calendar: Sat Dec 26 and Sun Dec 27, 11am-4pm (checked Dec 20, 2026)",
+      "id": "exploratorium-glow-festival-2026-12-26",
+      "title": "Glow Festival",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2026-12-26T11:00:00-08:00",
+      "end": "2026-12-26T16:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    },
+    {
+      "id": "exploratorium-glow-festival-2026-12-27",
+      "title": "Glow Festival",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2026-12-27T11:00:00-08:00",
+      "end": "2026-12-27T16:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    },
+    {
+      "_source": "People's Circus Theatre listing: Dec 26-27, 2026 at 11am and 2pm, Creativity Theater; 90 minutes (checked Dec 20, 2026)",
+      "id": "reindeer-games-2026-12-26-1100",
+      "title": "Reindeer Games (kids' circus show)",
+      "venue": "Children's Creativity Museum · 221 4th St",
+      "start": "2026-12-26T11:00:00-08:00",
+      "end": "2026-12-26T12:30:00-08:00",
+      "url": "https://peoplescircustheatre.org/"
+    },
+    {
+      "id": "reindeer-games-2026-12-26-1400",
+      "title": "Reindeer Games (kids' circus show)",
+      "venue": "Children's Creativity Museum · 221 4th St",
+      "start": "2026-12-26T14:00:00-08:00",
+      "end": "2026-12-26T15:30:00-08:00",
+      "url": "https://peoplescircustheatre.org/"
+    },
+    {
+      "id": "reindeer-games-2026-12-27-1100",
+      "title": "Reindeer Games (kids' circus show)",
+      "venue": "Children's Creativity Museum · 221 4th St",
+      "start": "2026-12-27T11:00:00-08:00",
+      "end": "2026-12-27T12:30:00-08:00",
+      "url": "https://peoplescircustheatre.org/"
+    },
+    {
+      "id": "reindeer-games-2026-12-27-1400",
+      "title": "Reindeer Games (kids' circus show)",
+      "venue": "Children's Creativity Museum · 221 4th St",
+      "start": "2026-12-27T14:00:00-08:00",
+      "end": "2026-12-27T15:30:00-08:00",
+      "url": "https://peoplescircustheatre.org/"
+    },
+    {
+      "_source": "presidio.gov event page: Sat Dec 26, 2026, 1-2:30pm, $55 (checked Dec 20, 2026)",
+      "id": "presidio-panto-alice-2026-12-26-1300",
+      "title": "Alice in Wonderland holiday panto",
+      "venue": "Presidio Theatre · 99 Moraga Ave",
+      "start": "2026-12-26T13:00:00-08:00",
+      "end": "2026-12-26T14:30:00-08:00",
+      "url": "https://presidiotheatre.org/show-details/alice-in-wonderland"
+    },
+    {
+      "_source": "exploratorium.edu/visit/calendar: Thu Dec 31, 11am-4pm (checked Dec 20, 2026)",
+      "id": "exploratorium-curious-countdown-2026-12-31",
+      "title": "Curious Countdown (daytime New Year's Eve for kids)",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2026-12-31T11:00:00-08:00",
+      "end": "2026-12-31T16:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    },
+    {
+      "_source": "calendar.asianart.org: 41st Annual Japanese New Year Bell-Ringing Ceremony, Thu Dec 31, 1-2pm (checked Dec 20, 2026)",
+      "id": "aam-bell-ringing-2026-12-31",
+      "title": "Japanese New Year Bell-Ringing Ceremony",
+      "venue": "Asian Art Museum · 200 Larkin St",
+      "start": "2026-12-31T13:00:00-08:00",
+      "end": "2026-12-31T14:00:00-08:00",
+      "url": "https://calendar.asianart.org/"
+    },
+    {
+      "_source": "calendar.asianart.org: Ruth Asawa Day (Free First Sunday), Sun Jan 3, 2-3pm (checked Dec 20, 2026)",
+      "id": "aam-ruth-asawa-day-2027-01-03",
+      "title": "Ruth Asawa Day (Free First Sunday)",
+      "venue": "Asian Art Museum · 200 Larkin St · free admission",
+      "start": "2027-01-03T14:00:00-08:00",
+      "end": "2027-01-03T15:00:00-08:00",
+      "url": "https://calendar.asianart.org/"
+    },
+    {
+      "_source": "goldengate.org event listing: Mon Jan 18, 2027, 11am-3:30pm, from SF Caltrain Station to Yerba Buena Gardens (checked Dec 20, 2026)",
+      "id": "mlk-march-music-festival-2027-01-18",
+      "title": "MLK Day March & Music Festival",
+      "venue": "Starts at SF Caltrain, 700 4th St · festival at Yerba Buena Gardens",
+      "start": "2027-01-18T11:00:00-08:00",
+      "end": "2027-01-18T15:30:00-08:00",
+      "url": "https://norcalmlkfoundation.org/events/2027-mlk-music-festival"
+    },
+    {
+      "_source": "exploratorium.edu/visit/calendar: Sun Jan 31, 2027, 10:30am-3pm, family fundraiser, separate tickets (checked Dec 20, 2026)",
+      "id": "exploratorium-wonder-funday-2027-01-31",
+      "title": "Wonder Funday (family fundraiser, ticketed)",
+      "venue": "Exploratorium · Pier 15",
+      "start": "2027-01-31T10:30:00-08:00",
+      "end": "2027-01-31T15:00:00-08:00",
+      "url": "https://www.exploratorium.edu/visit/calendar"
+    }
+  ]
+}

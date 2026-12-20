@@ -346,7 +346,7 @@ async function handleAsk(request, env, ctx, url) {
 
   const prompt =
     "You are the search assistant for a free family-activities calendar in San Francisco " +
-    "(swim times, library storytimes, outdoor music, and a Mandarin-language playgroup). " +
+    "(swim times, library storytimes, outdoor music, museum family days and kids' shows, Chinese cultural events, and a Mandarin-language playgroup). " +
     "Today is " +
     todayLabel +
     ". All times below are Pacific.\n\n" +

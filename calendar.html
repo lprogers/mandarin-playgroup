@@ -4840,6 +4840,7 @@
   --mpgcal-sky:#4E8FD9;
   --mpgcal-swim:#2F8C86;
   --mpgcal-music:#C98A1E;
+  --mpgcal-family:#4C9A6B;
   --mpgcal-ink:#2B2B33;
   --mpgcal-soft:#6B6A64;
   --mpgcal-cream:#FFF9F0;
@@ -4952,6 +4953,7 @@ a.mpgcal-ev .mpgcal-venue::after{
 .mpgcal-ev--library{--mpgcal-accent:var(--mpgcal-sky);}
 .mpgcal-ev--swim{--mpgcal-accent:var(--mpgcal-swim);}
 .mpgcal-ev--music{--mpgcal-accent:var(--mpgcal-music);}
+.mpgcal-ev--family{--mpgcal-accent:var(--mpgcal-family);}
 .mpgcal-ev--playgroup{--mpgcal-accent:var(--mpgcal-persimmon);--mpgcal-fill:#FDEFEB;}
 
 .mpgcal-empty{font-size:.78rem;color:#B9B4A8;margin:2px 0 0;}
@@ -4968,6 +4970,7 @@ a.mpgcal-ev .mpgcal-venue::after{
 .mpgcal-key--library{--mpgcal-dot:var(--mpgcal-sky);}
 .mpgcal-key--swim{--mpgcal-dot:var(--mpgcal-swim);}
 .mpgcal-key--music{--mpgcal-dot:var(--mpgcal-music);}
+.mpgcal-key--family{--mpgcal-dot:var(--mpgcal-family);}
 .mpgcal-key--playgroup{
   border-color:var(--mpgcal-persimmon);background:#FDEFEB;color:var(--mpgcal-persimmon-deep);
   padding:4px 15px 4px 11px;
@@ -5226,6 +5229,7 @@ body{
 .mpgcal-chip-dot--library{background:var(--mpgcal-sky)}
 .mpgcal-chip-dot--swim{background:var(--mpgcal-swim)}
 .mpgcal-chip-dot--music{background:var(--mpgcal-music)}
+.mpgcal-chip-dot--family{background:var(--mpgcal-family)}
 
 .mpgcal-list{display:flex;flex-direction:column;gap:26px}
 .mpgcal-dsec-h{margin:0 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;
@@ -5238,6 +5242,7 @@ body{
 .mpgcal-row--library{--mpgcal-accent:var(--mpgcal-sky)}
 .mpgcal-row--swim{--mpgcal-accent:var(--mpgcal-swim)}
 .mpgcal-row--music{--mpgcal-accent:var(--mpgcal-music)}
+.mpgcal-row--family{--mpgcal-accent:var(--mpgcal-family)}
 .mpgcal-row--playgroup,.mpgcal-row--culture{--mpgcal-accent:var(--mpgcal-persimmon)}
 .mpgcal-row--lantern{background:#FFF1EC;border:2px solid var(--mpgcal-persimmon)}
 .mpgcal-row-time{flex:0 0 160px;margin:0;display:flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:.95rem}
@@ -5514,6 +5519,7 @@ body{
       <button type="button" class="mpgcal-chip" data-mpgcal-filter="library" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--library" aria-hidden="true"></span>Storytime</button>
       <button type="button" class="mpgcal-chip" data-mpgcal-filter="swim" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--swim" aria-hidden="true"></span>Family swim</button>
       <button type="button" class="mpgcal-chip" data-mpgcal-filter="music" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--music" aria-hidden="true"></span>Music</button>
+      <button type="button" class="mpgcal-chip" data-mpgcal-filter="family" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--family" aria-hidden="true"></span>Museums &amp; shows</button>
     </div>
 
     <div class="mpgcal-ask">
@@ -5604,7 +5610,8 @@ body{
     <p>
       Most of it is free. Library storytimes, Salesforce Park programming, Thrive City music classes,
       and our playdates cost nothing. San Francisco Rec &amp; Park family swim charges a small
-      admission, with scholarships available. We link every event to its organizer so you can
+      admission, with scholarships available. Museums &amp; shows vary: some are free days, others
+      need a ticket or museum admission. We link every event to its organizer so you can
       check before you go.
     </p>
 
