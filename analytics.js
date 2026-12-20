@@ -16,6 +16,7 @@
  *   signup_form_failed           signup rejected or errored, with reason (index.html)
  *   contact_form_submitted       contact form forwarded to JotForm (index.html)
  *   playdate_rsvp_clicked        click-out to a Partiful event
+ *   calendar_link_clicked        homepage link to /calendar, with placement
  *   ask_calendar_searched        Ask the Calendar query + result count
  *   calendar_event_clicked       click-out to an event on /calendar
  */
@@ -59,6 +60,14 @@ e.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\
 
     if (/#newsletter$/.test(href)) {
       track('join_cta_clicked', { cta_text: a.textContent.trim().slice(0, 60), section: sectionOf(a) || 'header' });
+      return;
+    }
+    if (page === 'home' && /^\/calendar(\?|#|$)/.test(href)) {
+      // Which homepage spot sends people to the calendar (nav, this-week strip, post-signup...)
+      track('calendar_link_clicked', {
+        placement: a.getAttribute('data-cal-placement') || sectionOf(a) || 'other',
+        deep_link: href.indexOf('event=') !== -1
+      });
       return;
     }
     if (href.indexOf('partiful.com/e/') !== -1) {

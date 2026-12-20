@@ -32,6 +32,7 @@ import { fetchChineseCultureEvents } from './sources/chinese-culture.mjs';
 import { renderList, renderJsonLd, injectBetween } from './lib/prerender.mjs';
 import { dedupeAcrossSources } from './lib/dedupe.mjs';
 import { renderPlaydateCards, renderPastPlaydateCards } from './lib/playdates.mjs';
+import { renderFamilyWeek } from './lib/familyweek.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'events.json');
@@ -414,6 +415,7 @@ async function main() {
   if (existsSync(HOME)) {
     let html = readFileSync(HOME, 'utf8');
     html = injectBetween(html, 'PLAYDATES', renderPlaydateCards(collected, today));
+    html = injectBetween(html, 'FAMILYWEEK', renderFamilyWeek(collected, new Date()));
     if (pastPlaygroups !== null) {
       html = injectBetween(html, 'PASTPLAYDATES', renderPastPlaydateCards(pastPlaygroups, today));
     }
