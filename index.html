@@ -839,7 +839,7 @@ window.mpgForms = (function () {
     widgets.forEach(function (w) { if (form.contains(w.el)) window.turnstile.reset(w.id); });
   }
 
-  // opts: { endpoint, validate(form) -> bool, onSuccess(), button, errorEl }
+  // opts: { endpoint, validate(form) -> bool, onSuccess(), onError(reason)?, button, errorEl }
   function attach(form, opts) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -855,9 +855,10 @@ window.mpgForms = (function () {
             ? 'We couldn’t verify you’re human. Please try again.'
             : 'Something went wrong. Please try again, or email ' + ['hello', 'mandarinplaygroup.com'].join('@') + '.';
           if (res.data && res.data.error === 'invalid_email') msg = 'Please enter a valid email.';
-          throw { userMsg: msg };
+          throw { userMsg: msg, reason: (res.data && res.data.error) || ('http_' + res.status) };
         })
         .catch(function (err) {
+          if (opts.onError) { try { opts.onError((err && err.reason) || 'network'); } catch (e) {} }
           opts.errorEl.textContent = (err && err.userMsg) ||
             'Something went wrong. Please try again, or email ' + ['hello', 'mandarinplaygroup.com'].join('@') + '.';
           opts.button.disabled = false;
@@ -898,8 +899,23 @@ window.mpgForms = (function () {
               return nameOk && emailOk;
             },
             onSuccess: function () {
+              // Fires only after the Worker has forwarded the signup to Jotform.
+              // No names, emails, phone numbers or free text: booleans and chip choices only.
+              try {
+                var heard = [].map.call(form.querySelectorAll('input[name="q8_q8_checkbox6[]"]:checked'), function (c) { return c.value; });
+                if (otherToggle.checked) heard.push('Other');
+                window.mixpanel && window.mixpanel.track('signup_form_submitted', {
+                  wants_whatsapp: !!form.querySelector('[name="q10_phoneNumber[full]"]').value.trim(),
+                  heard_about: heard,
+                  gave_neighborhood: !!form.querySelector('#mpg-hood').value.trim(),
+                  gave_child_ages: !!form.querySelector('#mpg-ages').value.trim()
+                });
+              } catch (e) {}
               form.style.display = 'none';
               success.style.display = 'block';
+            },
+            onError: function (reason) {
+              try { window.mixpanel && window.mixpanel.track('signup_form_failed', { reason: reason }); } catch (e) {}
             }
           });
         })();

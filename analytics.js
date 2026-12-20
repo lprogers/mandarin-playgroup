@@ -12,8 +12,9 @@
  *   $mp_web_page_view            automatic (includes UTM params + referrer)
  *   join_cta_clicked             any "Join the community" link (#newsletter)
  *   signup_form_started          first interaction with the signup form
- *   signup_form_submitted        signup form accepted by JotForm
- *   contact_form_submitted       contact form accepted by JotForm
+ *   signup_form_submitted        signup forwarded to JotForm by the Worker (index.html)
+ *   signup_form_failed           signup rejected or errored, with reason (index.html)
+ *   contact_form_submitted       contact form forwarded to JotForm (index.html)
  *   playdate_rsvp_clicked        click-out to a Partiful event
  *   ask_calendar_searched        Ask the Calendar query + result count
  *   calendar_event_clicked       click-out to an event on /calendar
@@ -82,41 +83,18 @@ e.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\
     }
   }, true);
 
-  // ---- JotForm forms (signup + contact) ----
-  function watchForm(formSel, sinkName, successSel, startedEvt, submittedEvt, propsFn) {
-    var form = document.querySelector(formSel);
-    if (!form) return;
+  // ---- Signup form: first interaction ----
+  // Submit outcomes (signup_form_submitted / signup_form_failed, contact_form_submitted)
+  // are tracked in index.html, where the fetch to the /api/* Worker resolves.
+  var signupForm = document.querySelector('#signupForm .mpg-form');
+  if (signupForm) {
     var started = false;
-    if (startedEvt) {
-      form.addEventListener('focusin', function () {
-        if (started) return;
-        started = true;
-        track(startedEvt);
-      });
-    }
-    var sink = document.querySelector('iframe[name="' + sinkName + '"]');
-    if (!sink) return;
-    sink.addEventListener('load', function () {
-      var ok = document.querySelector(successSel);
-      if (ok && getComputedStyle(ok).display !== 'none') track(submittedEvt, propsFn ? propsFn(form) : {});
+    signupForm.addEventListener('focusin', function () {
+      if (started) return;
+      started = true;
+      track('signup_form_started');
     });
   }
-
-  watchForm('#signupForm .mpg-form', 'mpg-signup-sink', '#signupForm .mpg-success',
-    'signup_form_started', 'signup_form_submitted', function (form) {
-      var heard = [].map.call(form.querySelectorAll('input[name="q8_q8_checkbox6[]"]:checked'), function (c) { return c.value; });
-      var other = document.getElementById('mpg-other-toggle');
-      if (other && other.checked) heard.push('Other');
-      var phone = form.querySelector('[name="q10_phoneNumber[full]"]');
-      return {
-        wants_whatsapp: !!(phone && phone.value.trim()),   // phone given = WhatsApp invite requested
-        heard_about: heard,
-        gave_neighborhood: !!form.querySelector('#mpg-hood').value.trim()
-      };
-    });
-
-  watchForm('#contact .mpgc-form', 'mpgc-contact-sink', '#contact .mpgc-success',
-    null, 'contact_form_submitted');
 
   // ---- Ask the Calendar: observe /api/ask responses ----
   if (window.fetch) {
