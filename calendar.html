@@ -6005,6 +6005,7 @@ body{
 .mpgcal-row--family{--mpgcal-accent:var(--mpgcal-family)}
 .mpgcal-row--playgroup,.mpgcal-row--culture{--mpgcal-accent:var(--mpgcal-persimmon)}
 .mpgcal-row--lantern{background:#FFF1EC;border:2px solid var(--mpgcal-persimmon)}
+.mpgcal-row--linked{background:#FFF7DB;border:2px solid #F5B62F;box-shadow:0 0 0 4px rgba(245,182,47,.25)}
 .mpgcal-row-time{flex:0 0 160px;margin:0;display:flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:500;font-size:.95rem}
 .mpgcal-row-time::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mpgcal-accent);flex:0 0 9px}
 .mpgcal-row-main{flex:999 1 240px;min-width:0}
@@ -6527,6 +6528,49 @@ document.addEventListener("DOMContentLoaded", function(){
   var filter = "all";
   var rendered = [];   // events behind the add-to-calendar buttons, by index
 
+  /* Deep links, so a shared link opens on a specific event:
+       ?event=<id>       exact event id, or an id prefix for a series
+                         (e.g. ?event=aam-sundays) — jumps to the week of the
+                         next upcoming match and highlights it
+       ?date=YYYY-MM-DD  open on that week
+       ?filter=<chip>    preselect a filter (library, swim, music, family, mandarin) */
+  var linkEvent = "", linkScrolled = false;
+  try {
+    var qs = new URLSearchParams(location.search);
+    linkEvent = (qs.get("event") || "").trim();
+    var qd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(qs.get("date") || "");
+    if(qd) anchor = { y:+qd[1], mo:+qd[2], d:+qd[3] };
+    var qf = qs.get("filter");
+    if(qf && document.querySelector('[data-mpgcal-filter="'+qf.replace(/[^\w-]/g,"")+'"]')) filter = qf;
+  } catch(err) { /* old browser — just show this week */ }
+  function isLinked(ev){
+    return !!(linkEvent && ev.id && (ev.id === linkEvent || ev.id.indexOf(linkEvent) === 0));
+  }
+  /* Called once events.json is in: move to the week of the next matching event. */
+  function jumpToLinked(){
+    if(!linkEvent || !feed) return;
+    var now = Date.now(), best = null;
+    for(var i=0;i<feed.length;i++){
+      var f = feed[i];
+      if(!f.id || !(f.id === linkEvent || f.id.indexOf(linkEvent) === 0)) continue;
+      var endT = new Date(f.end || f.start).getTime();
+      if(isNaN(endT) || endT < now) continue;
+      if(!best || new Date(f.start) < new Date(best.start)) best = f;
+    }
+    if(!best) return;
+    var p = ptParts(new Date(best.start));
+    anchor = { y:p.y, mo:p.mo, d:p.d };
+    if(dayNum(anchor) < thisWeek) anchor = ptToday();
+    filter = "all";
+  }
+  function scrollToLinked(){
+    if(linkScrolled) return;
+    var el = grid.querySelector(".mpgcal-row--linked");
+    if(!el) return;
+    linkScrolled = true;
+    setTimeout(function(){ el.scrollIntoView({ behavior:"smooth", block:"center" }); }, 150);
+  }
+
   function esc(s){
     return String(s).replace(/[&<>"]/g,function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
@@ -6639,7 +6683,8 @@ document.addEventListener("DOMContentLoaded", function(){
 
   function row(ev, idx){
     var when = clockHM(ev.hh, ev.mm) + (ev.endHh!=null ? " – "+clockHM(ev.endHh, ev.endMm) : "");
-    var cls  = "mpgcal-row mpgcal-row--"+esc(ev.kind) + (ev.lantern ? " mpgcal-row--lantern" : "");
+    var cls  = "mpgcal-row mpgcal-row--"+esc(ev.kind) + (ev.lantern ? " mpgcal-row--lantern" : "") +
+               (isLinked(ev) ? " mpgcal-row--linked" : "");
     var name = ev.url
       ? '<a href="'+esc(ev.url)+'" target="_blank" rel="noopener">'+esc(ev.name)+'</a>'
       : esc(ev.name);
@@ -6705,6 +6750,10 @@ document.addEventListener("DOMContentLoaded", function(){
 
   /* Filter chips */
   var chips = document.querySelectorAll("[data-mpgcal-filter]");
+  function syncChips(){
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-mpgcal-filter")===filter ? "true" : "false"); });
+  }
+  syncChips();
   chips.forEach(function(chip){
     chip.addEventListener("click", function(){
       filter = chip.getAttribute("data-mpgcal-filter");
@@ -6842,7 +6891,7 @@ document.addEventListener("DOMContentLoaded", function(){
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(data){
       var list = data && (Array.isArray(data) ? data : data.events);
-      if(list && list.length){ feed = list; render(); renderNext(); }
+      if(list && list.length){ feed = list; jumpToLinked(); syncChips(); render(); renderNext(); scrollToLinked(); }
       if(data && data.generated) renderUpdated(data.generated);
     })
     .catch(function(){ /* keep the placeholder week */ });
