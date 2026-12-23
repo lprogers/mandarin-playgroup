@@ -90,7 +90,7 @@ export function parseSearch(doc, lib, { from, to } = {}) {
     const def = ev?.definition;
     if (!def || def.isCancelled) continue;
 
-    const title = String(def.title || '').trim();
+    const title = String(def.title || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     if (!title || ADULT_ONLY.test(title)) continue;
 
     const audiences = (def.audienceIds || [])
@@ -112,7 +112,7 @@ export function parseSearch(doc, lib, { from, to } = {}) {
       id: `bc-${lib.slug}-${id}`,
       kind: /lunar new year|lion danc/i.test(title) ? 'culture' : 'library',
       title,
-      venue: branch ? `${branch} Library · ${lib.label}` : lib.label,
+      venue: branch ? `${/librar/i.test(branch) ? branch : `${branch} Library`} · ${lib.label}` : lib.label,
       start,
       end: toPacificIso(def.end),
       url: `https://${lib.slug}.bibliocommons.com/v2/events/${id}`,
@@ -146,8 +146,10 @@ export async function fetchBibliocommonsEvents({ log, from = new Date(), to, max
           const url = `https://gateway.bibliocommons.com/v2/libraries/${lib.slug}/events/search` +
             `?q=${encodeURIComponent(q)}&limit=50&page=${page}`;
           const doc = await fetchJson(url);
-          if (!doc?.events || !doc?.entities) throw new Error('unexpected response shape');
+          if (!doc || typeof doc !== 'object' || doc.error) throw new Error('unexpected response shape');
           anyOk = true;
+          // A search with no matches comes back without events/entities.
+          if (!doc.events?.results?.length) break;
           for (const e of parseSearch(doc, lib, { from, to })) byId.set(e.id, e);
           const pages = doc.events.pagination?.pages || 1;
           if (page >= pages) break;
