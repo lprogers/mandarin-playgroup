@@ -68,7 +68,7 @@ export function renderList(events, today, days = 21) {
       const name = e.url
         ? `<a href="${esc(e.url)}" rel="noopener">${esc(e.title)}</a>`
         : esc(e.title);
-      const lantern = e.cultural === 'mandarin'
+      const lantern = e.cultural
         ? ' <img class="mpgcal-lantern-inline" src="/lantern.png" alt="Mandarin or Chinese cultural event" width="10" height="17">'
         : '';
       out.push(`    <li><strong>${when}</strong> — ${name}${lantern}<span class="mpgcal-lvenue">${esc(e.venue)}</span></li>`);

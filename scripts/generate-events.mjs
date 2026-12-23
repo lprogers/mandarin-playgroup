@@ -29,6 +29,7 @@ import { expand } from './lib/recurrence.mjs';
 import { fetchPlaygroups, fetchPastPlaygroups } from './sources/partiful.mjs';
 import { fetchSfplEvents } from './sources/sfpl.mjs';
 import { fetchChineseCultureEvents } from './sources/chinese-culture.mjs';
+import { fetchBibliocommonsEvents } from './sources/bibliocommons.mjs';
 import { renderList, renderJsonLd, injectBetween } from './lib/prerender.mjs';
 import { dedupeAcrossSources } from './lib/dedupe.mjs';
 import { renderPlaydateCards, renderPastPlaydateCards } from './lib/playdates.mjs';
@@ -286,6 +287,23 @@ async function main() {
     log(`culture      ${String(carried.length).padStart(4)} events CARRIED OVER — fetch failed`);
   }
 
+  // ── Bay Area library Mandarin/Cantonese programs ─────────────────────
+  // San Mateo County, Alameda County, Oakland and San José libraries, read
+  // from BiblioCommons' JSON gateway. Each library's own dates, so recurring
+  // storytimes follow their real schedule. See sources/bibliocommons.mjs.
+  try {
+    const bc = await fetchBibliocommonsEvents({ log, from: today, to: horizon });
+    collected.push(...bc);
+    log(`bibliocommons ${String(bc.length).padStart(3)} events`);
+  } catch (err) {
+    quarantined.push({ source: 'bibliocommons', reason: err.message });
+    const carried = (previous?.events || []).filter(
+      (e) => e.source === 'bibliocommons' && new Date(e.start) >= today
+    );
+    collected.push(...carried);
+    log(`bibliocommons ${String(carried.length).padStart(3)} events CARRIED OVER — fetch failed`);
+  }
+
   // ── Hand-checked cultural events ─────────────────────────────────────
   // data/cultural-events.json: festivals and parades confirmed on the
   // organizer's own site. Always included until they're over. The dedupe pass
@@ -293,7 +311,7 @@ async function main() {
   try {
     const curated = (readJson('data/cultural-events.json').events || [])
       .filter((e) => new Date(e.end || e.start) >= today)
-      .map(({ _source, ...e }) => ({ ...e, kind: 'culture', cultural: 'mandarin', source: 'curated' }));
+      .map(({ _source, ...e }) => ({ ...e, kind: e.kind || 'culture', cultural: e.cultural || 'chinese', source: 'curated' }));
     collected.push(...curated);
     log(`curated      ${String(curated.length).padStart(4)} cultural events from data/cultural-events.json`);
   } catch (err) {

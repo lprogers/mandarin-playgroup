@@ -1,6 +1,89 @@
 {
-  "note": "Hand-checked, dated Chinese cultural events (festivals, parades) that always appear on the calendar, whatever the automatic sources find. Merged in on every build; past entries drop off automatically. Only add an event once its organizer has published a date AND start time. Remove an entry here if it is cancelled.",
+  "note": "Hand-checked, dated Chinese cultural events (festivals, parades) that always appear on the calendar, whatever the automatic sources find. Merged in on every build; past entries drop off automatically. Only add an event once its organizer has published a date AND start time. Remove an entry here if it is cancelled. cultural: \"chinese\" (default) for general Chinese culture, \"mandarin\" or \"cantonese\" for events in that language.",
   "events": [
+    {
+      "_source": "Each time checked on its own sfpl.org event page, Dec 22, 2026. Free, drop-in, families/all ages. Not in SFPL's /kids/events feed, so listed here.",
+      "id": "sfpl-lion-dance-2027-01-09-portola",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Portola Branch Library",
+      "start": "2027-01-09T14:15:00-08:00",
+      "end": "2027-01-09T14:45:00-08:00",
+      "url": "https://sfpl.org/events/2027/01/09/performance-lion-dance-jing-mo-athletic-association",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-09-main",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Main Branch Library",
+      "start": "2027-01-09T15:15:00-08:00",
+      "end": "2027-01-09T15:45:00-08:00",
+      "url": "https://sfpl.org/events/2027/01/09/performance-lion-dancing",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-09-park",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Park Branch Library",
+      "start": "2027-01-09T16:15:00-08:00",
+      "end": "2027-01-09T16:45:00-08:00",
+      "url": "https://sfpl.org/events/2027/01/09/performance-lion-dance-jing-mo-athletic-association-0",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-23-presidio",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Presidio Branch Library",
+      "start": "2027-01-23T10:15:00-08:00",
+      "end": "2027-01-23T10:45:00-08:00",
+      "url": "https://sfpl.org/quickview/174518",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-23-northbeach",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "North Beach Branch Library",
+      "start": "2027-01-23T11:15:00-08:00",
+      "end": "2027-01-23T11:45:00-08:00",
+      "url": "https://sfpl.org/quickview/171457",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-23-ggvalley",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Golden Gate Valley Branch Library",
+      "start": "2027-01-23T13:30:00-08:00",
+      "end": "2027-01-23T14:00:00-08:00",
+      "url": "https://sfpl.org/quickview/171273",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-23-eurekavalley",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Eureka Valley/Harvey Milk Memorial Branch Library",
+      "start": "2027-01-23T14:45:00-08:00",
+      "end": "2027-01-23T15:15:00-08:00",
+      "url": "https://sfpl.org/quickview/171669",
+      "cultural": "chinese"
+    },
+    {
+      "_source": "richmondsf.org/event/lunar-new-year-2027: Sat Jan 23, 2027, 3-8pm, Balboa St 34th-40th Ave (venue listing says 35th-40th) (checked Dec 20, 2026)",
+      "id": "richmond-lny-parade-night-market-2027",
+      "title": "Richmond District Lunar New Year Good Luck Parade & Night Market",
+      "venue": "Balboa St, 34th–40th Ave · Richmond District",
+      "start": "2027-01-23T15:00:00-08:00",
+      "end": "2027-01-23T20:00:00-08:00",
+      "url": "https://richmondsf.org/event/lunar-new-year-2027/",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-23-visvalley",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Visitacion Valley Branch Library",
+      "start": "2027-01-23T16:00:00-08:00",
+      "end": "2027-01-23T16:30:00-08:00",
+      "url": "https://sfpl.org/quickview/172707",
+      "cultural": "chinese"
+    },
     {
       "_source": "Hours: chineseparade.com 2027 Street Fairs announcement PDF (checked Dec 15, 2026)",
       "id": "cny-2027-flower-fair-sat",
@@ -11,12 +94,69 @@
       "url": "https://chineseparade.com/flowermarketfair/"
     },
     {
+      "_source": "cdm.org/event/lunar-new-year: Sat Jan 30, 2027, 10am-3pm; museum tickets (checked Dec 22, 2026)",
+      "id": "cdm-lunar-new-year-2027",
+      "title": "Lunar New Year Celebration at Children's Discovery Museum",
+      "venue": "Children's Discovery Museum · 180 Woz Way, San José · museum admission",
+      "start": "2027-01-30T10:00:00-08:00",
+      "end": "2027-01-30T15:00:00-08:00",
+      "url": "https://www.cdm.org/event/lunar-new-year/",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-30-richmond",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Richmond/Senator Milton Marks Branch Library",
+      "start": "2027-01-30T11:15:00-08:00",
+      "end": "2027-01-30T11:45:00-08:00",
+      "url": "https://sfpl.org/events/2027/01/30/performance-lion-dancing-jing-mo-athletic-association-2",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-30-marina",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Marina Branch Library",
+      "start": "2027-01-30T13:30:00-08:00",
+      "end": "2027-01-30T14:00:00-08:00",
+      "url": "https://sfpl.org/events/2027/01/30/performance-lion-dancing",
+      "cultural": "chinese"
+    },
+    {
+      "id": "sfpl-lion-dance-2027-01-30-mission",
+      "title": "Performance: Lion Dancing with Jing Mo Athletic Association",
+      "venue": "Mission Branch Library",
+      "start": "2027-01-30T14:45:00-08:00",
+      "end": "2027-01-30T15:15:00-08:00",
+      "url": "https://sfpl.org/quickview/169891",
+      "cultural": "chinese"
+    },
+    {
       "id": "cny-2027-flower-fair-sun",
       "title": "Chinese New Year Flower Market Fair",
       "venue": "Chinatown · Grant Ave, Clay St to Broadway",
       "start": "2027-01-31T09:00:00-08:00",
       "end": "2027-01-31T18:00:00-08:00",
       "url": "https://chineseparade.com/flowermarketfair/"
+    },
+    {
+      "_source": "SF Symphony 2026-27 season calendar PDF: Lunar New Year, Sat Feb 6, 2027, 5pm, Davies Symphony Hall. End time is an estimate (past concerts ran until the 6:30pm banquet). Ticketed.",
+      "id": "sfsymphony-lunar-new-year-2027",
+      "title": "SF Symphony Lunar New Year Concert",
+      "venue": "Davies Symphony Hall · 201 Van Ness Ave · ticketed",
+      "start": "2027-02-06T17:00:00-08:00",
+      "end": "2027-02-06T18:30:00-08:00",
+      "url": "https://www.sfsymphony.org/Event/Lunar-New-Year",
+      "cultural": "chinese"
+    },
+    {
+      "_source": "sjmusart.org community day page: Sat Feb 13, 2027, 11am-4pm, free for everyone (checked Dec 22, 2026)",
+      "id": "sjma-lny-community-day-2027",
+      "title": "Free Lunar New Year Community Day at San José Museum of Art",
+      "venue": "San José Museum of Art · 110 S Market St, San José · free",
+      "start": "2027-02-13T11:00:00-08:00",
+      "end": "2027-02-13T16:00:00-08:00",
+      "url": "https://sjmusart.org/event/community-day-lunar-new-year-6",
+      "cultural": "chinese"
     },
     {
       "_source": "Hours: chineseparade.com 2027 Street Fairs announcement PDF (checked Dec 15, 2026)",
@@ -60,7 +200,8 @@
       "venue": "Great Star Theater · 636 Jackson St, Chinatown",
       "start": "2027-05-23T12:30:00-07:00",
       "end": "2027-05-23T17:00:00-07:00",
-      "url": "https://www.tickettailor.com/events/jingyingcantoneseoperainstitute/2557972"
+      "url": "https://www.tickettailor.com/events/jingyingcantoneseoperainstitute/2557972",
+      "cultural": "cantonese"
     }
   ]
 }

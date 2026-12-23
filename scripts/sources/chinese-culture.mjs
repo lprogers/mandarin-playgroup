@@ -219,7 +219,7 @@ export async function fetchChineseCultureEvents({ log, today = new Date() } = {}
           start: startIso,
           end: r.endTime ? toPacificIso(r.date, r.endTime) : null,
           url: source.url,
-          cultural: 'mandarin',
+          cultural: 'chinese',
           source: 'chinese-culture',
         });
       }

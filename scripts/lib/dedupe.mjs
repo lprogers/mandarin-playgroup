@@ -32,6 +32,7 @@ const PRIORITY = {
   extra: 0,
   curated: 1,
   sfpl: 1,
+  bibliocommons: 1,
   recurring: 2,
   'chinese-culture': 3,
 };

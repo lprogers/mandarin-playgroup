@@ -6387,7 +6387,8 @@ document.addEventListener("DOMContentLoaded", function(){
           name:feed[i].title || "Untitled",
           venue:feed[i].venue || "",
           url:safeUrl(feed[i].url),
-          lantern:feed[i].cultural === "mandarin",
+          lantern:!!feed[i].cultural,
+          cultural:feed[i].cultural || "",
           parentsOnly:!!feed[i].parentsOnly,
           id:feed[i].id || "", startIso:feed[i].start, endIso:feed[i].end || ""
         });
@@ -6454,9 +6455,15 @@ document.addEventListener("DOMContentLoaded", function(){
   function tagsFor(ev){
     var t = [];
     if(ev.parentsOnly) t.push(["Parents only","lang"]);
-    if(ev.lantern){
-      if(!/cantonese/i.test(ev.name) && (ev.kind === "playgroup" || /mandarin/i.test(ev.name))) t.push(["Mandarin","lang"]);
-    }
+    /* Language tags: Mandarin and Cantonese are tagged separately from
+       general Chinese culture. Older feed entries only carried "mandarin"
+       for everything, so fall back to the title for those. */
+    var c = ev.cultural || "";
+    if(c === "mandarin" && /cantonese/i.test(ev.name) && !/mandarin/i.test(ev.name)) c = "cantonese";
+    else if(c === "mandarin" && ev.kind !== "playgroup" && !/mandarin|國語|国语|普通话|華語|华语/i.test(ev.name)) c = /cantonese|粵語|广东话|廣東話/i.test(ev.name) ? "cantonese" : "chinese";
+    if(c === "mandarin" || c === "mandarin-cantonese") t.push(["Mandarin","lang"]);
+    if(c === "cantonese" || c === "mandarin-cantonese") t.push(["Cantonese","lang"]);
+    if(c === "chinese") t.push(["Chinese culture","lang"]);
     if(ev.kind === "swim") t.push(["Pool fee","fee"]);
     else if(ev.kind === "playgroup" || ev.kind === "library" || ev.kind === "music") t.push(["Free","free"]);
     return t;
@@ -6709,7 +6716,7 @@ document.addEventListener("DOMContentLoaded", function(){
     return {
       hh:sp.hh, mm:sp.mm, endHh:ep?ep.hh:null, endMm:ep?ep.mm:null,
       kind:it.kind||"library", name:it.title||"Untitled", venue:it.venue||"",
-      url:safeUrl(it.url), lantern:it.cultural==="mandarin"
+      url:safeUrl(it.url), lantern:!!it.cultural, cultural:it.cultural||""
     };
   }
 

@@ -50,7 +50,7 @@ export function pickFamilyWeek(events, now, { max = 4, days = 7 } = {}) {
   const take = (e) => { if (picked.length < max && !picked.includes(e)) picked.push(e); };
 
   // 1. Up to two Mandarin / Chinese cultural events — the reason people are here.
-  pool.filter((e) => e.cultural === 'mandarin').slice(0, 2).forEach(take);
+  pool.filter((e) => !!e.cultural).slice(0, 2).forEach(take);
 
   // 2. Then the soonest event of each kind not yet shown, for variety.
   const kindsShown = new Set(picked.map((e) => e.kind));
@@ -69,7 +69,7 @@ export function renderFamilyWeek(events, now, opts) {
     const { y, mo, d } = parts(e.start);
     const dow = DOW[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
     const venue = cleanTitle(e.venue.split(' · ')[0]);
-    const lantern = e.cultural === 'mandarin'
+    const lantern = !!e.cultural
       ? '<img class="fw-lantern" src="/lantern.png" alt="Mandarin or Chinese cultural event" width="10" height="17"> '
       : '';
     return `<li><a class="fw-row" href="/calendar?event=${encodeURIComponent(e.id)}" data-cal-placement="family_week_event" data-start="${esc(e.start)}">

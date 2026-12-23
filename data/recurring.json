@@ -1,5 +1,5 @@
 {
-  "note": "Recurring events that have no machine-readable source. This is the only file you edit by hand, and only when a series starts, stops, or changes time. dow: 0=Sun. nth: which occurrences in the month, e.g. [1,3] for first and third. until: last date inclusive, omit for open-ended. url is fixed; urlPattern substitutes {YMD} with that day's YYYYMMDD.",
+  "note": "Recurring events that have no machine-readable source. This is the only file you edit by hand, and only when a series starts, stops, or changes time. dow: 0=Sun, or a list such as [0,1,2,3,4,5,6] for daily. from: first date inclusive. nth: which occurrences in the month, e.g. [1,3] for first and third. until: last date inclusive, omit for open-ended. url is fixed; urlPattern substitutes {YMD} with that day's YYYYMMDD. cultural: \"mandarin\", \"cantonese\", \"mandarin-cantonese\" or \"chinese\" puts the lantern and a language tag on the event.",
   "rules": [
     {
       "id": "sfpark-family-storytime",
@@ -7,7 +7,10 @@
       "venue": "Salesforce Park · Main Plaza",
       "kind": "library",
       "dow": 3,
-      "nth": [1, 3],
+      "nth": [
+        1,
+        3
+      ],
       "at": "10:00",
       "mins": 30,
       "url": "https://www.tjpa.org/salesforce-transit-center/activities"
@@ -32,7 +35,10 @@
       "dow": 5,
       "at": "10:00",
       "mins": 60,
-      "skip": ["2026-12-25", "2027-01-01"],
+      "skip": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
       "urlPattern": "https://www.chasecenter.com/events/little-bears-music-class-{YMD}/"
     },
     {
@@ -43,10 +49,12 @@
       "dow": 5,
       "at": "12:00",
       "mins": 60,
-      "skip": ["2026-12-25", "2027-01-01"],
+      "skip": [
+        "2026-12-25",
+        "2027-01-01"
+      ],
       "urlPattern": "https://www.chasecenter.com/events/little-bears-music-class-{YMD}/"
     },
-
     {
       "_comment": "Weekly Sunday family programming from 10:30am: drop-in art activities, storytelling, performances; lineup varies by week. Listed on calendar.asianart.org on consecutive Sundays (checked Dec 20, 2026). Museum admission; free on first Sundays. End time is when drop-in art activities have run in past listings.",
       "id": "aam-sundays",
@@ -69,7 +77,6 @@
       "mins": 465,
       "url": "https://www.famsf.org/calendar"
     },
-
     {
       "_comment": "North Beach Pool — warm pool, 86°F, good for small kids. Winter holiday schedule, Dec 15 2026 – Jan 2 2027, from the Rec & Park PDF. Wed 10:30am is family swim on 12/23 and 12/30 only (SFUSD on 12/16). All city pools close at 5pm on 12/24 and 12/31 (hence nbpool-thu-holiday-eve) and all day 12/25 and 1/1. Hand-maintained: no feed. The until date is a hard stop; the generator warns when a rule is within 14 days of expiring.",
       "id": "nbpool-tue-am",
@@ -214,6 +221,206 @@
       "from": "2026-12-15",
       "until": "2027-01-02",
       "url": "https://sfrecpark.org/Facilities/Facility/Details/North-Beach-Pool-218"
+    },
+    {
+      "_comment": "randallmuseum.org/kids-activities: Saturdays 11:30am, free, all ages. Length not listed; 30 min is an estimate. Museum open Tue-Sat (checked Dec 20, 2026).",
+      "id": "randall-animal-ambassador",
+      "title": "Meet an Animal Ambassador",
+      "venue": "Randall Museum · 199 Museum Way · free",
+      "kind": "family",
+      "dow": 6,
+      "at": "11:30",
+      "mins": 30,
+      "url": "https://randallmuseum.org/kids-activities/"
+    },
+    {
+      "_comment": "randallmuseum.org/drop-in-science: Saturdays 10:30-11:30am, ages 4+, $10 per adult/child pair, sign up at front desk from 10am (checked Dec 20, 2026).",
+      "id": "randall-saturday-science",
+      "title": "Saturday Science (ages 4+, $10 per adult-child pair)",
+      "venue": "Randall Museum · 199 Museum Way",
+      "kind": "family",
+      "dow": 6,
+      "at": "10:30",
+      "mins": 60,
+      "url": "https://randallmuseum.org/drop-in-science/"
+    },
+    {
+      "_comment": "randallmuseum.org/kids-activities: Saturdays 1-4pm drop-in, ages 3-7, $10 per adult/child pair, last sign-up 3:30pm (checked Dec 20, 2026).",
+      "id": "randall-afternoon-art",
+      "title": "Afternoon Art (ages 3–7, $10 per adult-child pair)",
+      "venue": "Randall Museum · 199 Museum Way",
+      "kind": "family",
+      "dow": 6,
+      "at": "13:00",
+      "mins": 180,
+      "url": "https://randallmuseum.org/kids-activities/"
+    },
+    {
+      "_comment": "presidio.gov event series: free ranger talk daily at 3pm, 30 min, all ages, Campfire Circle at Presidio Tunnel Tops (checked Dec 21, 2026).",
+      "id": "presidio-campfire-talk",
+      "title": "Park Ranger Campfire Talk",
+      "venue": "Presidio Tunnel Tops · Campfire Circle · free",
+      "kind": "family",
+      "dow": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "at": "15:00",
+      "mins": 30,
+      "url": "https://presidio.gov/explore/events/park-ranger-campfire-talks-2/"
+    },
+    {
+      "_comment": "sfmoma.org/event/free-second-sundays: free general admission second Sunday of every month, 10am-5pm, starting Feb 2027, for residents of the nine Bay Area counties; reserve a week ahead; 18 and under always free (checked Dec 20, 2026).",
+      "id": "sfmoma-free-second-sunday",
+      "title": "Free Second Sunday at SFMOMA (Bay Area residents, reserve ahead)",
+      "venue": "SFMOMA · 151 3rd St · free",
+      "kind": "family",
+      "dow": 0,
+      "nth": [
+        2
+      ],
+      "from": "2027-02-01",
+      "at": "10:00",
+      "mins": 420,
+      "url": "https://www.sfmoma.org/event/free-second-sundays/"
+    },
+    {
+      "_comment": "calendar.asianart.org labels first Sundays as Free First Sunday; museum open Thu-Mon 10am-5pm (checked Dec 21, 2026). Family programming on Sundays is the separate aam-sundays rule.",
+      "id": "aam-free-first-sunday",
+      "title": "Free First Sunday at the Asian Art Museum",
+      "venue": "Asian Art Museum · 200 Larkin St · free",
+      "kind": "family",
+      "dow": 0,
+      "nth": [
+        1
+      ],
+      "at": "10:00",
+      "mins": 420,
+      "url": "https://calendar.asianart.org/"
+    },
+    {
+      "_comment": "homedepot.com/c/kids-workshop: free in-store kids workshop at 9am the first Saturday of every month, while supplies last, register online. End time is an estimate. Shown at the SF store; other Bay Area stores run it too (checked Dec 21, 2026).",
+      "id": "homedepot-kids-workshop",
+      "title": "Home Depot Kids Workshop (free, register ahead)",
+      "venue": "The Home Depot · 491 Bayshore Blvd · and other Bay Area stores",
+      "kind": "family",
+      "dow": 6,
+      "nth": [
+        1
+      ],
+      "at": "09:00",
+      "mins": 120,
+      "url": "https://www.homedepot.com/c/kids-workshop"
+    },
+    {
+      "_comment": "aquariumofthebay.org/daily-programs: weekly schedule by day. Open daily 10am-5pm, closed Dec 25, closes 3pm Dec 24. Lengths not listed; 30 min is an estimate. Included with aquarium admission (checked Dec 20, 2026).",
+      "id": "aotb-sun-bigfeed",
+      "title": "Big Feed at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 0,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-mon-squid",
+      "title": "Squid Dissection at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 1,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-tue-encounter",
+      "title": "Animal Encounter at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 2,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-wed-otters-1pm",
+      "title": "Otter Enrichment at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 3,
+      "at": "13:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-wed-otters-3pm",
+      "title": "Otter Enrichment at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 3,
+      "at": "15:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-thu-bigfeed",
+      "title": "Big Feed at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 4,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-fri-encounter",
+      "title": "Animal Encounter at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 5,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
+    },
+    {
+      "id": "aotb-sat-squid",
+      "title": "Squid Dissection at Aquarium of the Bay",
+      "venue": "Aquarium of the Bay · PIER 39 · aquarium admission",
+      "kind": "family",
+      "dow": 6,
+      "at": "14:00",
+      "mins": 30,
+      "skip": [
+        "2026-12-25"
+      ],
+      "url": "https://www.aquariumofthebay.org/daily-programs/"
     }
   ]
 }

@@ -30,9 +30,21 @@ const LIST = `${BASE}/kids/events?items_per_page=50`;
 const EVENT_HREF = /\/events\/(\d{4})\/(\d{2})\/(\d{2})\/[a-z0-9-]+$/;
 const TIME_RANGE = /(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/;
 
-/** Titles that should carry the lantern. Cantonese counts: the lantern marks
- *  Mandarin *or* Chinese cultural, and SFPL runs both. */
-const CHINESE = /\b(mandarin|chinese|cantonese|lunar new year|moon festival|mid-autumn)\b/i;
+/** Titles/topics that carry the lantern, and which language tag they get.
+ *  Mandarin and Cantonese are tagged separately from general Chinese culture
+ *  (lion dances, Lunar New Year, "Chinese American Interest" topic). */
+const MANDARIN = /mandarin|國語|国语|普通话|普通話|華語|华语/i;
+const CANTONESE = /cantonese|廣東話|广东话|粵語|粤语/i;
+const CHINESE = /\b(chinese|lunar new year|lion danc\w*|moon festival|mid-autumn)\b/i;
+
+function classify(title, topics) {
+  const md = MANDARIN.test(title), ct = CANTONESE.test(title);
+  if (md && ct) return 'mandarin-cantonese';
+  if (md) return 'mandarin';
+  if (ct) return 'cantonese';
+  if (CHINESE.test(`${title} ${topics}`)) return 'chinese';
+  return null;
+}
 
 /** SFPL lists times without am/pm. Hours 1–7 are afternoon; 8–12 are morning. */
 function to24h(h) {
@@ -103,8 +115,6 @@ export function parseListing(html, into = []) {
     if (seen.has(id)) return;
     seen.add(id);
 
-    const haystack = `${title} ${topics.join(' ')}`;
-
     into.push({
       id,
       kind: 'library',
@@ -113,7 +123,7 @@ export function parseListing(html, into = []) {
       start,
       end,
       url: href.startsWith('http') ? href : BASE + href,
-      cultural: CHINESE.test(haystack) ? 'mandarin' : null,
+      cultural: classify(title, topics.join(' ')),
       source: 'sfpl',
     });
   });
@@ -146,7 +156,7 @@ export async function fetchSfplEvents({ log, maxPages = 12 } = {}) {
   }
 
   if (log) {
-    const lanterns = events.filter((e) => e.cultural === 'mandarin').length;
+    const lanterns = events.filter((e) => e.cultural).length;
     log(`  sfpl: ${events.length} events, ${lanterns} Chinese/Mandarin`);
   }
   return events;

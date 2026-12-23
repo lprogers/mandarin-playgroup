@@ -54,7 +54,7 @@ export function expand(rules, from, to) {
     const d = cursor.getDate();
 
     for (const r of rules) {
-      if (r.dow !== cursor.getDay()) continue;
+      if (!(Array.isArray(r.dow) ? r.dow : [r.dow]).includes(cursor.getDay())) continue;
       if (r.nth && !r.nth.includes(nthOfMonth(d))) continue;
       if (r.skip && r.skip.includes(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`)) continue;
       if (r.until) {
