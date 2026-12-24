@@ -132,9 +132,19 @@ export function renderJsonLd(events, today, days = 60) {
   return `<script type="application/ld+json">\n${json}\n</script>`;
 }
 
-/** Replace the contents between <!-- NAME:START --> and <!-- NAME:END -->. */
+/**
+ * Replace the contents between <!-- NAME:START --> and <!-- NAME:END -->.
+ *
+ * Uses slices, not String.replace with a replacement string: there, "$1" is a
+ * capture-group reference, so an event priced "$10" or "$15" pasted a marker
+ * into the page and spilled JSON-LD as visible text (Dec 2026). Runs from the
+ * first START to the last END so a page with stray markers repairs itself.
+ */
 export function injectBetween(html, name, replacement) {
-  const re = new RegExp(`(<!-- ${name}:START -->)[\\s\\S]*?(<!-- ${name}:END -->)`);
-  if (!re.test(html)) throw new Error(`Marker ${name}:START/END not found`);
-  return html.replace(re, `$1\n${replacement}\n$2`);
+  const startTag = `<!-- ${name}:START -->`;
+  const endTag = `<!-- ${name}:END -->`;
+  const start = html.indexOf(startTag);
+  const end = html.lastIndexOf(endTag);
+  if (start === -1 || end < start) throw new Error(`Marker ${name}:START/END not found`);
+  return `${html.slice(0, start + startTag.length)}\n${replacement}\n${html.slice(end)}`;
 }
