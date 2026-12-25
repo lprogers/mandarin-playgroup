@@ -78,6 +78,40 @@ export function renderList(events, today, days = 21) {
   return out.join('\n');
 }
 
+/* Bay Area cities outside San Francisco that a venue can name, either as its
+   own segment ("Linda Playground · Piedmont") or after an address ("180 Woz
+   Way, San José"). Also the city/county libraries whose branch is the town. */
+const CITIES = new Set([
+  'Alameda', 'Albany', 'Atherton', 'Belmont', 'Berkeley', 'Brisbane', 'Burlingame',
+  'Castro Valley', 'Colma', 'Cupertino', 'Daly City', 'Dublin', 'East Palo Alto',
+  'El Cerrito', 'Emeryville', 'Foster City', 'Fremont', 'Half Moon Bay', 'Hayward',
+  'Menlo Park', 'Mill Valley', 'Millbrae', 'Milpitas', 'Mountain View', 'Newark',
+  'Oakland', 'Pacifica', 'Palo Alto', 'Piedmont', 'Pleasanton', 'Portola Valley',
+  'Redwood City', 'Richmond', 'San Bruno', 'San Carlos', 'San José', 'San Leandro',
+  'San Lorenzo', 'San Mateo', 'San Rafael', 'Santa Clara', 'Sausalito',
+  'South San Francisco', 'Sunnyvale', 'Union City', 'Walnut Creek', 'Woodside',
+]);
+
+/**
+ * The city an event is in, for schema.org. Most listings are in San Francisco
+ * and don't say so. Returns null for a county library branch whose town we
+ * can't tell from its name: leaving the city out beats publishing a wrong one.
+ */
+export function cityFor(e) {
+  const venue = String(e.venue || '');
+  if (/San José Public Library/.test(venue)) return 'San José';
+  if (/Oakland Public Library/.test(venue)) return 'Oakland';
+  if (e.source === 'bibliocommons') {
+    const branch = venue.split(' · ')[0].replace(/ (Branch )?Library$/, '');
+    return CITIES.has(branch) ? branch : null;
+  }
+  for (const segment of venue.split(' · ').slice(1)) {
+    const last = segment.split(',').pop().trim().replace(/^San Jose$/, 'San José');
+    if (CITIES.has(last) && last !== 'Richmond') return last; // "Richmond" is also an SF district
+  }
+  return 'San Francisco';
+}
+
 /** schema.org Event objects — what makes the page eligible for event rich results. */
 export function renderJsonLd(events, today, days = 60) {
   const cutoff = new Date(today);
@@ -88,6 +122,7 @@ export function renderJsonLd(events, today, days = 60) {
   const items = events
     .filter((e) => dayKey(e.start) >= todayKey && dayKey(e.start) <= cutoffKey)
     .map((e) => {
+      const city = cityFor(e);
       const o = {
         '@context': 'https://schema.org',
         '@type': 'Event',
@@ -98,7 +133,7 @@ export function renderJsonLd(events, today, days = 60) {
         location: {
           '@type': 'Place',
           name: e.venue,
-          address: { '@type': 'PostalAddress', addressLocality: 'San Francisco', addressRegion: 'CA', addressCountry: 'US' },
+          address: { '@type': 'PostalAddress', ...(city && { addressLocality: city }), addressRegion: 'CA', addressCountry: 'US' },
         },
       };
       if (e.end) o.endDate = e.end;
@@ -119,7 +154,7 @@ export function renderJsonLd(events, today, days = 60) {
         };
         o.description = e.parentsOnly
           ? `A night out for Mandarin Playgroup parents. ${e.blurb || ''}`.trim()
-          : 'A free, parent-led Mandarin playdate at a San Francisco playground. Kids hear and speak Mandarin with other children. No Mandarin fluency required.';
+          : `A free, parent-led Mandarin playdate at a ${city} playground. Kids hear and speak Mandarin with other children. No Mandarin fluency required.`;
       }
       return o;
     });
