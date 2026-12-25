@@ -10945,6 +10945,9 @@ body{
   border:2px solid #D9CDB8;background:#fff;color:var(--mpgcal-ink);font-family:'Fredoka',sans-serif;font-weight:500;font-size:.95rem}
 .mpgcal-chip:hover{border-color:var(--mpgcal-persimmon)}
 .mpgcal-chip[aria-pressed="true"]{background:var(--mpgcal-ink);border-color:var(--mpgcal-ink);color:#fff}
+.mpgcal-filters--age{align-items:center;margin-top:-8px}
+.mpgcal-age-label{font-weight:700;font-size:14px;color:var(--mpgcal-ink);margin-right:2px}
+.mpgcal-chip--age{min-height:40px;padding:0 14px;font-size:14px}
 .mpgcal-chip-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
 .mpgcal-chip-dot--library{background:var(--mpgcal-sky)}
 .mpgcal-chip-dot--swim{background:var(--mpgcal-swim)}
@@ -11341,6 +11344,14 @@ body{
       <button type="button" class="mpgcal-chip" data-mpgcal-filter="music" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--music" aria-hidden="true"></span>Music</button>
       <button type="button" class="mpgcal-chip" data-mpgcal-filter="family" aria-pressed="false"><span class="mpgcal-chip-dot mpgcal-chip-dot--family" aria-hidden="true"></span>Museums &amp; shows</button>
     </div>
+    <div class="mpgcal-filters mpgcal-filters--age" role="group" aria-label="Filter by age">
+      <span class="mpgcal-age-label" aria-hidden="true">Age</span>
+      <button type="button" class="mpgcal-chip mpgcal-chip--age" data-mpgcal-age="all" aria-pressed="true">All ages</button>
+      <button type="button" class="mpgcal-chip mpgcal-chip--age" data-mpgcal-age="babies" aria-pressed="false">Babies</button>
+      <button type="button" class="mpgcal-chip mpgcal-chip--age" data-mpgcal-age="toddlers" aria-pressed="false">Toddlers</button>
+      <button type="button" class="mpgcal-chip mpgcal-chip--age" data-mpgcal-age="3-5" aria-pressed="false">Ages 3–5</button>
+      <button type="button" class="mpgcal-chip mpgcal-chip--age" data-mpgcal-age="6plus" aria-pressed="false">Ages 6+</button>
+    </div>
 
     <div class="mpgcal-ask">
       <h3 class="mpgcal-ask-title">Ask the calendar</h3>
@@ -11553,6 +11564,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var anchor = ptToday();
   var thisWeek = dayNum(anchor);
   var filter = "all";
+  var ageFilter = "all";   // all | babies | toddlers | 3-5 | 6plus
   var rendered = [];   // events behind the add-to-calendar buttons, by index
 
   /* Deep links, so a shared link opens on a specific event:
@@ -11560,7 +11572,8 @@ document.addEventListener("DOMContentLoaded", function(){
                          (e.g. ?event=aam-sundays) — jumps to the week of the
                          next upcoming match and highlights it
        ?date=YYYY-MM-DD  open on that week
-       ?filter=<chip>    preselect a filter (library, swim, music, family, mandarin) */
+       ?filter=<chip>    preselect a filter (library, swim, music, family, mandarin)
+       ?age=<group>      preselect an age group (babies, toddlers, 3-5, 6plus) */
   var linkEvent = "", linkScrolled = false;
   try {
     var qs = new URLSearchParams(location.search);
@@ -11569,6 +11582,8 @@ document.addEventListener("DOMContentLoaded", function(){
     if(qd) anchor = { y:+qd[1], mo:+qd[2], d:+qd[3] };
     var qf = qs.get("filter");
     if(qf && document.querySelector('[data-mpgcal-filter="'+qf.replace(/[^\w-]/g,"")+'"]')) filter = qf;
+    var qa = qs.get("age");
+    if(qa && document.querySelector('[data-mpgcal-age="'+qa.replace(/[^\w-]/g,"")+'"]')) ageFilter = qa;
   } catch(err) { /* old browser — just show this week */ }
   function isLinked(ev){
     return !!(linkEvent && ev.id && (ev.id === linkEvent || ev.id.indexOf(linkEvent) === 0));
@@ -11588,7 +11603,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var p = ptParts(new Date(best.start));
     anchor = { y:p.y, mo:p.mo, d:p.d };
     if(dayNum(anchor) < thisWeek) anchor = ptToday();
-    filter = "all";
+    filter = "all"; ageFilter = "all";
   }
   function scrollToLinked(){
     if(linkScrolled) return;
@@ -11630,6 +11645,7 @@ document.addEventListener("DOMContentLoaded", function(){
           lantern:!!feed[i].cultural,
           cultural:feed[i].cultural || "",
           parentsOnly:!!feed[i].parentsOnly,
+          ages:feed[i].ages || null,
           id:feed[i].id || "", startIso:feed[i].start, endIso:feed[i].end || ""
         });
       }
@@ -11709,7 +11725,32 @@ document.addEventListener("DOMContentLoaded", function(){
     return t;
   }
 
+  /* Age groups, in whole years: [from, to) */
+  var AGE_GROUPS = { babies:[0,1], toddlers:[1,3], "3-5":[3,6], "6plus":[6,99] };
+  /* Which ages an event is for, as [min, max] in years (max inclusive).
+     An explicit "ages" field in the feed wins; otherwise we read the title and
+     venue ("For Babies", "Toddler", "Preschoolers", "ages 0–3", "ages 6+").
+     If nothing says, the event counts as all ages. */
+  function agesOf(ev){
+    if(ev.ages && ev.ages.length) return [+ev.ages[0] || 0, ev.ages[1]==null ? 99 : +ev.ages[1]];
+    var t = (ev.name || "") + " " + (ev.venue || "");
+    var m = /\bages?\s*(\d{1,2})\s*(?:[–—-]|to)\s*(\d{1,2})\b/i.exec(t);
+    if(m) return [+m[1], +m[2]];
+    m = /\bages?\s*(\d{1,2})\s*\+/i.exec(t);
+    if(m) return [+m[1], 99];
+    if(/\b(bab(y|ies)|infants?)\b/i.test(t)) return [0, 0];
+    if(/\btoddlers?\b/i.test(t)) return [1, 2];
+    if(/\bpre-?school(ers)?\b/i.test(t)) return [3, 5];
+    return [0, 99];
+  }
+  function matchesAge(ev){
+    if(ageFilter === "all") return true;
+    if(ev.parentsOnly) return false;
+    var g = AGE_GROUPS[ageFilter], a = agesOf(ev);
+    return a[0] < g[1] && a[1] + 1 > g[0];
+  }
   function matches(ev){
+    if(!matchesAge(ev)) return false;
     if(filter === "all") return true;
     if(filter === "mandarin") return ev.lantern;
     return ev.kind === filter;
@@ -11765,7 +11806,10 @@ document.addEventListener("DOMContentLoaded", function(){
         for(k=0;k<evs.length;k++){ rendered.push({ev:evs[k], day:day}); html += row(evs[k], rendered.length-1); }
         html += '</div>';
       } else {
-        var msg = filter !== "all" ? "Nothing in this category" + (isToday ? " for the rest of today." : " on this day.")
+        var what = filter !== "all" && ageFilter !== "all" ? "Nothing in this category for this age"
+                 : filter !== "all" ? "Nothing in this category"
+                 : "Nothing for this age";
+        var msg = (filter !== "all" || ageFilter !== "all") ? what + (isToday ? " for the rest of today." : " on this day.")
                 : isToday && eventsFor(day).length ? "That's everything for today."
                 : "Nothing listed.";
         html += '<p class="mpgcal-lempty">'+msg+'</p>';
@@ -11793,6 +11837,21 @@ document.addEventListener("DOMContentLoaded", function(){
       filter = chip.getAttribute("data-mpgcal-filter");
       chips.forEach(function(c){ c.setAttribute("aria-pressed", c===chip ? "true" : "false"); });
       mpgTrack("calendar_filter", { filter: filter });
+      render();
+    });
+  });
+
+  /* Age chips: combine with the category chips above */
+  var ageChips = document.querySelectorAll("[data-mpgcal-age]");
+  function syncAgeChips(){
+    ageChips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-mpgcal-age")===ageFilter ? "true" : "false"); });
+  }
+  syncAgeChips();
+  ageChips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      ageFilter = chip.getAttribute("data-mpgcal-age");
+      syncAgeChips();
+      mpgTrack("calendar_age_filter", { age: ageFilter });
       render();
     });
   });
