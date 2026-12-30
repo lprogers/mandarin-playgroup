@@ -927,7 +927,7 @@
             <form class="mpg-about" novalidate hidden>
               <p class="mpg-about-title">Two quick questions, if you have a second</p>
               <div class="mpg-field">
-                <span class="mpg-label" id="mpg-heard-label">How did you hear about us?</span>
+                <span class="mpg-label" id="mpg-heard-label">How did you hear about us? (optional)</span>
               <div class="mpg-chips">
                 <label><input type="checkbox" name="q8_q8_checkbox6[]" value="Website / Google search"><span class="mpg-chip">Website / Google search</span></label>
                 <label><input type="checkbox" name="q8_q8_checkbox6[]" value="Facebook group"><span class="mpg-chip">Facebook group</span></label>
@@ -940,7 +940,7 @@
               <input class="mpg-input" id="mpg-other-text" name="q8_q8_checkbox6[other]" type="text" placeholder="How'd you find us?" disabled style="display:none; margin-top:10px;">
               </div>
               <div class="mpg-field">
-                <label class="mpg-label" for="mpg-interest">What made you interested in joining?</label>
+                <label class="mpg-label" for="mpg-interest">What made you interested in joining? (optional)</label>
                 <textarea class="mpg-textarea" id="mpg-interest" name="q5_q5_textarea3" maxlength="2000"></textarea>
               </div>
               <button class="mpg-submit" type="submit">Send</button>
@@ -1113,7 +1113,12 @@ window.mpgForms = (function () {
               var heard = [].map.call(about.querySelectorAll('input[name="q8_q8_checkbox6[]"]:checked'), function (c) { return c.value; });
               if (otherToggle.checked) heard.push('Other');
               var reason = about.querySelector('#mpg-interest').value.trim();
-              if (!heard.length && !reason) { err.textContent = 'Pick an option or write a line first.'; return; }
+              function finish(msg) {
+                about.hidden = true;
+                success.querySelector('.mpg-about-thanks').textContent = msg;
+              }
+              // Both questions are optional, so sending nothing just finishes.
+              if (!heard.length && !reason) { finish('You’re all set. See you at a playdate!'); return; }
               err.textContent = ''; send.disabled = true;
               fetch('/api/signup-about', {
                 method: 'POST',
@@ -1122,8 +1127,7 @@ window.mpgForms = (function () {
               }).then(function (r) { if (!r.ok) throw new Error('http_' + r.status); })
                 .then(function () {
                   try { window.mixpanel && window.mixpanel.track('signup_about_submitted', { heard_about: heard, gave_reason: !!reason }); } catch (e) {}
-                  about.hidden = true;
-                  success.querySelector('.mpg-about-thanks').textContent = 'Thank you! That helps us a lot.';
+                  finish('Thank you! That helps us a lot.');
                 })
                 .catch(function () { send.disabled = false; err.textContent = 'That didn’t send. Please try again. Your signup went through either way.'; });
             });
