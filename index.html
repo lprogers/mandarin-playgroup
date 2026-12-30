@@ -839,8 +839,12 @@
           .mpg-step .mpg-chip { padding: 10px 16px; font-size: 15px; }
           .is-steps .mpg-submit { width: 100%; min-height: 52px; font-size: 18px; }
           .mpg-back { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: #6B6B75; background: none; border: 0; padding: 12px 20px; margin-top: 6px; cursor: pointer; user-select: none; }
+          .mpg-success-cta { display: inline-block; margin-top: 18px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; color: #fff; background: #E8553D; border-radius: 999px; padding: 13px 28px; text-decoration: none; }
+          .mpg-success-cta:hover { background: #C23E29; }
+          .mpg-success-cta:focus-visible { outline: 3px solid #4E8FD9; outline-offset: 2px; }
+          .mpg-about .mpg-submit { background: #fff; color: #2B2B33; border: 2px solid #2B2B33; }
+          .mpg-about .mpg-submit:hover { background: #FFF9F0; }
           .mpg-about { text-align: left; margin-top: 24px; padding-top: 22px; border-top: 1px solid #EDE4D6; }
-          .mpg-success .mpg-about-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; color: #2B2B33; margin: 0 0 14px; max-width: none; }
           .mpg-about .mpg-chip { padding: 10px 16px; font-size: 15px; }
           .mpg-about .mpg-textarea { font-size: 16px; border-radius: 12px; }
           .mpg-about .mpg-submit { width: 100%; min-height: 48px; }
@@ -922,10 +926,10 @@
           </form>
 
           <div class="mpg-success">
-            <h3>Welcome — you're in! 👋</h3>
-            <p>We'll be in touch soon with playgroup updates.<span class="mpg-success-wa"> Watch for a WhatsApp message with your group invite.</span></p>
+            <h3>Welcome to Mandarin Playgroup! 👋</h3>
+            <p class="mpg-success-msg">Look out for a WhatsApp message with your group invite. In the meantime, come meet us at a playdate.</p>
+            <a class="mpg-success-cta" href="#events">See upcoming playdates</a>
             <form class="mpg-about" novalidate hidden>
-              <p class="mpg-about-title">Two quick questions, if you have a second</p>
               <div class="mpg-field">
                 <span class="mpg-label" id="mpg-heard-label">How did you hear about us? (optional)</span>
               <div class="mpg-chips">
@@ -1225,7 +1229,7 @@ window.mpgForms = (function () {
                   gave_child_ages: !!form.querySelector('#mpg-ages').value.trim()
                 });
               } catch (e) {}
-              if (!form.querySelector('#mpg-phone').value.trim()) success.querySelector('.mpg-success-wa').style.display = 'none';
+              if (!form.querySelector('#mpg-phone').value.trim()) success.querySelector('.mpg-success-msg').textContent = 'We’ll email you about upcoming playdates. In the meantime, come meet us at one.';
               form.style.display = 'none';
               success.style.display = 'block';
               if (data && data.ref) setupAbout(data.ref);
