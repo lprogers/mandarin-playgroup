@@ -143,6 +143,27 @@
   }
   .hero-body { max-width: 580px; margin: 18px auto 0; color: var(--ink-soft); font-size: 1.02rem; }
   .hero-ctas { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero-join { max-width: 520px; margin: 30px auto 0; }
+  .hero-join-row { display: flex; gap: 6px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px; }
+  .hero-join-row:focus-within { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(78, 143, 217, 0.3); }
+  .hero-join input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: 'Nunito', sans-serif; font-size: 1.08rem; color: var(--ink); padding: 0 8px 0 20px; }
+  .hero-join input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .hero-join button { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.08rem; color: #fff; background: var(--persimmon); border: 0; border-radius: 999px; min-height: 50px; padding: 0 28px; cursor: pointer; white-space: nowrap; }
+  .hero-join button:hover { background: var(--persimmon-deep); }
+  .hero-join button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .hero-join-note { margin-top: 10px; font-size: 0.95rem; color: var(--ink-soft); }
+  .hero-join.invalid .hero-join-row { border-color: var(--persimmon-deep); }
+  .hero-join.invalid .hero-join-note { color: var(--persimmon-deep); font-weight: 700; }
+  .hero-more { display: inline-block; margin-top: 22px; padding: 6px 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .hero-more:hover { color: var(--persimmon-deep); }
+  @media (max-width: 480px) {
+    .hero-join-row { flex-direction: column; background: none; border: 0; padding: 0; gap: 10px; }
+    .hero-join-row:focus-within { box-shadow: none; }
+    .hero-join input { flex: none; height: 54px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 22px; }
+    .hero-join input:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(78, 143, 217, 0.3); }
+    .hero-join.invalid input { border-color: var(--persimmon-deep); }
+    .hero-join button { min-height: 54px; }
+  }
   .btn {
     font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1rem;
     padding: 13px 26px; border-radius: 999px; text-decoration: none;
@@ -498,10 +519,14 @@
     <p class="hero-sub">A community of 200+ San Francisco families who meet for playdates across the city, where parents connect and kids build friendships in Mandarin.</p>
     <p class="hero-levels">All Mandarin levels welcome — from inspired to learn, to learning, to fluent</p>
     <p class="hero-body">Come for an hour or stay the whole time — drop in whenever works for you.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#newsletter">Join the Mandarin Playgroup Community</a>
-      <a class="btn btn-ghost" href="#events">See upcoming playdates</a>
-    </div>
+    <form class="hero-join" id="heroJoin" action="#newsletter" novalidate>
+      <div class="hero-join-row">
+        <input type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Your email" aria-label="Your email" aria-describedby="heroJoinNote">
+        <button type="submit">Join the community</button>
+      </div>
+      <p class="hero-join-note" id="heroJoinNote" aria-live="polite">Free to join. We'll send you upcoming playdates.</p>
+    </form>
+    <a class="hero-more" href="#events">See upcoming playdates</a>
   </div>
 </header>
 
@@ -963,7 +988,10 @@ window.mpgForms = (function () {
   // Runs in the background and never blocks or interrupts the signup.
   var pendingStart = Promise.resolve();
   function saveStart(form, email) {
-    pendingStart = pendingStart.then(function () { return tokenReady(form); }).then(function () {
+    pendingStart = pendingStart.then(function () {
+      // Autofill can beat the server's 3-second bot check, so wait it out here.
+      return new Promise(function (r) { setTimeout(r, Math.max(0, 3200 - (Date.now() - loadedAt))); });
+    }).then(function () { return tokenReady(form); }).then(function () {
       var token = form.querySelector('[name="cf-turnstile-response"]');
       var d = new FormData();
       d.append('email', email);
@@ -1050,6 +1078,30 @@ window.mpgForms = (function () {
             if (!ok) steps[current].querySelector('.mpg-input').focus();
             return ok;
           }
+
+          // ---- Email box at the top of the page: carries on here at step 2 ----
+          var hero = document.getElementById('heroJoin');
+          hero.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = hero.querySelector('input').value.trim();
+            var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            hero.classList.toggle('invalid', !ok);
+            document.getElementById('heroJoinNote').textContent = ok ? "Free to join. We'll send you upcoming playdates." : 'Please enter a valid email.';
+            if (!ok) { hero.querySelector('input').focus(); return; }
+            var card = document.querySelector('#signupForm .mpg-form-card');
+            if (form.style.display !== 'none' && !button.disabled) {
+              form.querySelector('#mpg-email').value = email;
+              setInvalid('email', false);
+              if (email !== savedEmail) { savedEmail = email; window.mpgForms.saveStart(form, email); }
+              try {
+                window.mixpanel && window.mixpanel.track('join_cta_clicked', { cta_text: 'Hero email box', section: 'header' });
+                window.mixpanel && window.mixpanel.track('signup_step_completed', { step: 'email', step_number: 1, from: 'hero' });
+              } catch (err) {}
+              showStep(1, false);
+              form.querySelector('#mpg-name').focus({ preventScroll: true });
+            }
+            card.scrollIntoView({ block: 'center' });
+          });
 
           window.mpgForms.attach(form, {
             endpoint: '/api/signup',
