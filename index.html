@@ -821,7 +821,7 @@
           .mpg-form-error { color: #C23E29; font-family: 'Nunito', sans-serif; font-size: 14px; text-align: center; margin-top: 12px; }
           .mpg-form-error:empty { display: none; }
           /* Step-by-step signup. JS adds .is-steps; without JS every field shows and the form still works. */
-          .mpg-steps-head, .mpg-back { display: none; }
+          .mpg-steps-head, .mpg-back, .mpg-email-only { display: none; }
           .is-steps .mpg-steps-head { display: block; margin-bottom: 26px; }
           .mpg-bar { display: flex; gap: 6px; }
           .mpg-bar i { flex: 1; height: 6px; border-radius: 999px; background: #EDE4D6; transition: background 0.25s ease; }
@@ -846,6 +846,10 @@
           .mpg-about .mpg-submit { width: 100%; min-height: 48px; }
           .mpg-success .mpg-about-thanks { margin-top: 16px; font-weight: 700; color: #2B2B33; }
           .mpg-about-thanks:empty { display: none; }
+          .mpg-email-only { width: 100%; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 16px; color: #2B2B33; background: none; border: 0; padding: 14px 20px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; user-select: none; }
+          .mpg-email-only:hover { color: #C23E29; }
+          .mpg-email-only:focus-visible { outline: 3px solid #4E8FD9; border-radius: 999px; }
+          .mpg-email-only:disabled { opacity: 0.6; cursor: default; }
           .mpg-back:hover { color: #2B2B33; }
           .mpg-back:focus-visible { outline: 3px solid #4E8FD9; border-radius: 999px; }
           @media (max-width: 480px) { .mpg-form-card { padding: 24px 20px 20px; } .news:has(.is-steps) { padding-left: 16px; padding-right: 16px; } }
@@ -896,10 +900,13 @@
             </div>
 
             <div class="mpg-step" data-step="whatsapp">
-              <div class="mpg-field">
-                <label class="mpg-q" for="mpg-phone">Want to join our WhatsApp group?</label>
-                <p class="mpg-sub">Add your number and we'll message you the invite there. Prefer email only? Leave this blank and you'll still get playdate updates.</p>
-                <input class="mpg-input" id="mpg-phone" name="q10_phoneNumber[full]" type="tel" autocomplete="tel" placeholder="(000) 000-0000">
+              <div class="mpg-field" data-field="phone">
+                <h3 class="mpg-q">Where should we send your invite?</h3>
+                <p class="mpg-sub">Our WhatsApp group is where parents chat, plan playdates, and get to know each other between meetups.</p>
+                <label class="mpg-label" for="mpg-phone">Mobile number</label>
+                <input class="mpg-input" id="mpg-phone" name="q10_phoneNumber[full]" type="tel" autocomplete="tel" placeholder="(000) 000-0000" aria-describedby="mpg-phone-help">
+                <div class="mpg-help" id="mpg-phone-help">You'll receive an invitation via WhatsApp message.</div>
+                <div class="mpg-error">Please enter your mobile number, or choose email only below.</div>
               </div>
             </div>
 
@@ -908,6 +915,7 @@
 
             <div class="mpg-submit-wrap">
               <button class="mpg-submit" type="submit">Join the Playgroup</button>
+              <button class="mpg-email-only" type="button">No thanks, email only</button>
               <button class="mpg-back" type="button">&larr; Back</button>
             </div>
           </form>
@@ -1090,13 +1098,15 @@ window.mpgForms = (function () {
           var steps  = [].slice.call(form.querySelectorAll('.mpg-step'));
           var button = form.querySelector('.mpg-submit');
           var back   = form.querySelector('.mpg-back');
-          var current = 0, shownAt = 0, savedEmail = '';
+          var emailOnly = form.querySelector('.mpg-email-only');
+          var current = 0, shownAt = 0, savedEmail = '', skipPhone = false;
           function showStep(i, focus) {
             current = i; shownAt = Date.now();
             steps.forEach(function (el, n) { el.classList.toggle('current', n === i); });
             form.querySelectorAll('.mpg-bar i').forEach(function (el, n) { el.classList.toggle('on', n <= i); });
             form.querySelector('.mpg-count').textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
-            button.textContent = i === steps.length - 1 ? 'Join the Playgroup' : 'Continue';
+            button.textContent = i === steps.length - 1 ? 'Send my invite' : 'Continue';
+            emailOnly.style.display = i === steps.length - 1 ? 'block' : 'none';
             back.style.display = i ? 'inline-block' : 'none';
             form.querySelector('.mpg-form-error').textContent = '';
             if (focus) {
@@ -1107,10 +1117,18 @@ window.mpgForms = (function () {
           form.classList.add('is-steps');
           showStep(0, false);
           back.addEventListener('click', function () { if (current && !button.disabled) showStep(current - 1, true); });
+          emailOnly.addEventListener('click', function () {
+            if (button.disabled) return;
+            form.querySelector('#mpg-phone').value = '';
+            skipPhone = true;
+            form.requestSubmit(button);
+            skipPhone = false;
+          });
           function stepOk(step) {
             var ok = true;
             if (step === 'email') { ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.querySelector('#mpg-email').value.trim()); setInvalid('email', !ok); }
             if (step === 'name')  { ok = form.querySelector('#mpg-name').value.trim().length > 0; setInvalid('name', !ok); }
+            if (step === 'whatsapp') { ok = skipPhone || form.querySelector('#mpg-phone').value.replace(/\D/g, '').length >= 8; setInvalid('phone', !ok); }
             if (!ok) steps[current].querySelector('.mpg-input').focus();
             return ok;
           }
