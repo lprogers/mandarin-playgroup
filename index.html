@@ -861,6 +861,7 @@
         <div class="mpg-form-card">
           <form class="mpg-form" action="/api/signup" method="POST" novalidate>
             <input type="hidden" name="_elapsed" value="">
+            <input type="hidden" name="_pass" value="">
             <input type="text" name="website" value="" tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px;">
 
             <div class="mpg-steps-head">
@@ -985,37 +986,65 @@ window.mpgForms = (function () {
   }
 
   // Turnstile tokens arrive a moment after load (or after a reset) and work once.
-  // Resolves when one is ready, or after 8s so the server can give the real answer.
+  var usedToken = '';
+  function freshToken(form) {
+    var input = form.querySelector('[name="cf-turnstile-response"]');
+    return input && input.value && input.value !== usedToken ? input.value : '';
+  }
+  // Resolves when a token is ready, or after 8s so the server can give the real answer.
   function tokenReady(form) {
     return configPromise.then(function (cfg) {
       if (!cfg || !cfg.turnstileSiteKey) return;
       return new Promise(function (resolve) {
         var t0 = Date.now();
         (function check() {
-          var input = form.querySelector('[name="cf-turnstile-response"]');
-          if ((input && input.value) || Date.now() - t0 > 8000) return resolve();
+          if (freshToken(form) || Date.now() - t0 > 8000) return resolve();
           setTimeout(check, 150);
         })();
       });
     });
   }
 
-  // Saves the email from step 1, so a family that stops partway isn't lost.
-  // Runs in the background and never blocks or interrupts the signup.
-  var pendingStart = Promise.resolve();
+  // Saves the email from step 1, so a family that stops partway isn't lost, and
+  // gets back a pass that covers the human check for the rest of this signup.
+  // Runs in the background. It waits as long as the visitor needs to finish the
+  // check, and never resets the box while they are using it.
+  var start = { id: 0, pass: '', email: '', sending: null, paused: false };
   function saveStart(form, email) {
-    pendingStart = pendingStart.then(function () {
-      // Autofill can beat the server's 3-second bot check, so wait it out here.
-      return new Promise(function (r) { setTimeout(r, Math.max(0, 3200 - (Date.now() - loadedAt))); });
-    }).then(function () { return tokenReady(form); }).then(function () {
-      var token = form.querySelector('[name="cf-turnstile-response"]');
-      var d = new FormData();
-      d.append('email', email);
-      d.append('website', form.querySelector('[name="website"]').value);
-      d.append('_elapsed', String(Date.now() - loadedAt));
-      d.append('cf-turnstile-response', token ? token.value : '');
-      return fetch('/api/signup-start', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-    }).catch(function () {}).then(function () { try { resetWidget(form); } catch (e) {} });
+    var id = ++start.id;
+    start.pass = ''; start.email = email;
+    if (usedToken) resetWidget(form); // email was changed: the first token is spent
+    configPromise.then(function (cfg) {
+      var needsToken = !!(cfg && cfg.turnstileSiteKey);
+      (function check() {
+        if (id !== start.id) return;
+        var token = freshToken(form);
+        // The server drops anything sent within 3 seconds of page load as a bot.
+        if (start.paused || (needsToken && !token) || Date.now() - loadedAt < 3200) { setTimeout(check, 200); return; }
+        usedToken = token;
+        var d = new FormData();
+        d.append('email', email);
+        d.append('website', form.querySelector('[name="website"]').value);
+        d.append('_elapsed', String(Date.now() - loadedAt));
+        d.append('cf-turnstile-response', token);
+        start.sending = fetch('/api/signup-start', { method: 'POST', body: d, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .catch(function () { return {}; })
+          .then(function (res) {
+            start.sending = null;
+            if (id === start.id && res && res.pass) start.pass = res.pass;
+            else if (id === start.id) resetWidget(form); // no pass: the final step needs a new token
+          });
+      })();
+    });
+  }
+  // Before the final submit: use the pass if there is one, otherwise wait for a token.
+  function readyToSend(form) {
+    start.paused = true;
+    return Promise.resolve(start.sending).then(function () {
+      form.querySelector('[name="_pass"]').value = start.pass;
+      if (!start.pass) return tokenReady(form);
+    });
   }
 
   // opts: { endpoint, validate(form) -> bool, onSuccess(), onError(reason)?, button, errorEl }
@@ -1026,7 +1055,7 @@ window.mpgForms = (function () {
       if (!opts.validate()) return;
       form.querySelector('[name="_elapsed"]').value = String(Date.now() - loadedAt);
       opts.button.disabled = true;
-      pendingStart.then(function () { return tokenReady(form); })
+      (opts.beforeSend ? opts.beforeSend(form) : tokenReady(form))
         .then(function () { return fetch(opts.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { status: r.status, data: d }; }); })
         .then(function (res) {
@@ -1042,12 +1071,18 @@ window.mpgForms = (function () {
           opts.errorEl.textContent = (err && err.userMsg) ||
             'Something went wrong. Please try again, or email ' + ['hello', 'mandarinplaygroup.com'].join('@') + '.';
           opts.button.disabled = false;
+          if (opts.beforeSend) {
+            start.paused = false;
+            // Keep a pass that still works; after a failed check, ask again.
+            if (start.pass && (!err || err.reason !== 'verification_failed')) return;
+            start.pass = '';
+          }
           resetWidget(form);
         });
     });
   }
 
-  return { attach: attach, saveStart: saveStart };
+  return { attach: attach, saveStart: saveStart, readyToSend: readyToSend };
 })();
 </script>
 
@@ -1159,6 +1194,7 @@ window.mpgForms = (function () {
 
           window.mpgForms.attach(form, {
             endpoint: '/api/signup',
+            beforeSend: window.mpgForms.readyToSend,
             button: button,
             errorEl: form.querySelector('.mpg-form-error'),
             // Runs on every Continue tap or Enter key. Returns true (send it) only from the last step.
