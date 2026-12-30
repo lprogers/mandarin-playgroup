@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Send invite | Mandarin Playgroup</title>
+<!--
+  Private helper for the organizer: opens WhatsApp to a new member with the
+  invite message already typed. Linked from the Jotform notification email as
+    /invite#g=<group code>&p=<phone>&n=<name>
+  Everything after # stays in the browser: it is never sent to the server, so
+  names, numbers and the group link don't appear in logs or in this public repo.
+  Keep n last, because a name may contain "&".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFF9F0; color: #2B2B33; font: 17px/1.5 'Nunito', sans-serif; padding: 28px 16px; }
+  main { max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #EDE4D6; border-radius: 16px; padding: 24px 20px; }
+  h1 { font: 600 24px/1.25 'Fredoka', sans-serif; margin: 0 0 16px; }
+  label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; }
+  input, textarea { width: 100%; font: inherit; color: inherit; border: 1px solid #CFC4B2; border-radius: 12px; padding: 12px 14px; background: #fff; }
+  textarea { height: 290px; resize: vertical; }
+  input:focus, textarea:focus { outline: 3px solid rgba(78, 143, 217, 0.45); border-color: #4E8FD9; }
+  .btn { display: block; margin: 14px 0 6px; text-align: center; font: 600 18px/1.2 'Fredoka', sans-serif; color: #fff; background: #C23E29; border-radius: 999px; padding: 17px 20px; text-decoration: none; }
+  .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+  #note { margin: 0; font-weight: 700; color: #C23E29; }
+  #note:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Send WhatsApp invite</h1>
+  <p id="note" role="status"></p>
+  <a class="btn" id="open" rel="noreferrer">Open in WhatsApp</a>
+  <label for="phone">Phone</label>
+  <input id="phone" type="tel">
+  <label for="msg">Message</label>
+  <textarea id="msg"></textarea>
+</main>
+<script>
+(function () {
+  function part(key, last) {
+    var m = location.hash.match(new RegExp('[#&]' + key + '=(' + (last ? '.*' : '[^&]*') + ')'));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); }
+  }
+  var group = part('g'), name = part('n', true);
+  var phone = document.getElementById('phone'), msg = document.getElementById('msg');
+  var open = document.getElementById('open'), note = document.getElementById('note');
+
+  var first = name.split(/\s+/)[0] || '';
+  if (first && first === first.toLowerCase()) first = first.charAt(0).toUpperCase() + first.slice(1);
+  var groupOk = /^[A-Za-z0-9]{18,30}$/.test(group);
+
+  phone.value = part('p');
+  msg.value = 'Hi' + (first ? ' ' + first : '') + '! Thanks for joining Mandarin Playgroup!\n\n' +
+    'You’re invited to join our WhatsApp Community, where we share upcoming playdates, last-minute meetups, and community updates.\n\n' +
+    'Join here:\n' + (groupOk ? 'https://chat.whatsapp.com/' + group : '[paste group link]') + '\n\n' +
+    'Looking forward to meeting you and your family! 😊';
+
+  // WhatsApp needs the country code. Plain 10-digit numbers are treated as US.
+  function intl(raw) {
+    var d = raw.replace(/\D/g, '');
+    if (/^\s*\+/.test(raw)) return d.length >= 8 && d.length <= 15 ? d : '';
+    if (d.length === 10) return '1' + d;
+    if (d.length === 11 && d.charAt(0) === '1') return d;
+    return '';
+  }
+  function update() {
+    var n = intl(phone.value);
+    note.textContent = !phone.value.trim() ? 'No phone number: they chose email only.'
+      : !n ? 'Check this number. For numbers outside the US, start with + and the country code.'
+      : msg.value.indexOf('[paste group link]') !== -1 ? 'The group link is missing. Paste it into the message.' : '';
+    var ok = !note.textContent;
+    open.setAttribute('aria-disabled', String(!ok));
+    if (ok) open.href = 'https://api.whatsapp.com/send?phone=' + n + '&text=' + encodeURIComponent(msg.value);
+    else open.removeAttribute('href');
+    return ok;
+  }
+  phone.addEventListener('input', update);
+  msg.addEventListener('input', update);
+
+  update();
+})();
+</script>
+</body>
+</html>
