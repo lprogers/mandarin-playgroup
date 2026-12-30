@@ -87,6 +87,15 @@ export default {
     if (url.pathname === "/api/config") {
       return handleConfig(env);
     }
+    // Step 1 of the signup flow: keep the email in case they stop partway.
+    if (url.pathname === "/api/signup-start") {
+      try {
+        return await handleSignupStart(request, env);
+      } catch (err) {
+        return formJson({ ok: false, error: "server" }, 500);
+      }
+    }
+
     const formMatch = url.pathname.match(/^\/api\/(signup|contact)\/?$/);
     if (formMatch) {
       try {
@@ -365,6 +374,34 @@ function handleConfig(env) {
   });
 }
 
+// Emails from people who began signing up but haven't finished. Kept in the
+// ASK_BUDGET KV namespace as lead:<email> (visible in the Cloudflare dashboard)
+// rather than Jotform, so they don't use up its monthly submission limit.
+// Removed when the person finishes, or after 90 days.
+const leadKey = (email) => 'lead:' + email.toString().trim().toLowerCase();
+
+async function handleSignupStart(request, env) {
+  if (request.method !== 'POST') return formJson({ ok: false, error: 'method_not_allowed' }, 405);
+  if (!allowedOrigin(request.headers.get('origin'))) return formJson({ ok: true });
+  const data = await request.formData();
+  const email = (data.get('email') || '').toString().trim();
+  const elapsed = Number(data.get('_elapsed'));
+  if ((data.get('website') || '').toString().trim() !== '') return formJson({ ok: true });
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return formJson({ ok: true });
+  if (!EMAIL_RE.test(email) || email.length > 254) return formJson({ ok: false, error: 'invalid_email' }, 400);
+  if (env.TURNSTILE_SECRET) {
+    const ok = await verifyTurnstile(
+      (data.get('cf-turnstile-response') || '').toString(),
+      env.TURNSTILE_SECRET,
+      request.headers.get('cf-connecting-ip'),
+    );
+    if (!ok) return formJson({ ok: false, error: 'verification_failed' }, 403);
+  }
+  if (!env.ASK_BUDGET) return formJson({ ok: false, error: 'not_configured' }, 503);
+  await env.ASK_BUDGET.put(leadKey(email), new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 90 });
+  return formJson({ ok: true });
+}
+
 async function handleFormPost(request, env, formName) {
   const cfg = FORMS[formName];
   if (!cfg) return formJson({ ok: false, error: 'not_found' }, 404);
@@ -440,5 +477,9 @@ async function handleFormPost(request, env, formName) {
   }
 
   console.log(JSON.stringify({ event: 'form_forwarded', form: formName }));
+  if (formName === 'signup' && env.ASK_BUDGET) {
+    // Finished, so no longer an unfinished signup. Never fail the signup over this.
+    try { await env.ASK_BUDGET.delete(leadKey(data.get(cfg.emailField))); } catch (err) {}
+  }
   return wantsJson(request) ? formJson({ ok: true }) : Response.redirect(new URL('/?sent=1', request.url).toString(), 303);
 }

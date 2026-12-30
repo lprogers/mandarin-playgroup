@@ -796,6 +796,28 @@
           .mpg-turnstile:empty { margin-top: 0; }
           .mpg-form-error { color: #C23E29; font-family: 'Nunito', sans-serif; font-size: 14px; text-align: center; margin-top: 12px; }
           .mpg-form-error:empty { display: none; }
+          /* Step-by-step signup. JS adds .is-steps; without JS every field shows and the form still works. */
+          .mpg-steps-head, .mpg-back { display: none; }
+          .is-steps .mpg-steps-head { display: block; margin-bottom: 26px; }
+          .mpg-bar { display: flex; gap: 6px; }
+          .mpg-bar i { flex: 1; height: 6px; border-radius: 999px; background: #EDE4D6; transition: background 0.25s ease; }
+          .mpg-bar i.on { background: #E8553D; }
+          .mpg-count { font-size: 13px; font-weight: 700; color: #6B6B75; margin-top: 10px; }
+          .is-steps .mpg-step { display: none; }
+          .is-steps .mpg-step.current { display: block; animation: mpgStepIn 0.25s ease; }
+          @keyframes mpgStepIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+          @media (prefers-reduced-motion: reduce) { .is-steps .mpg-step.current { animation: none; } }
+          .mpg-q { display: block; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.25; color: #2B2B33; margin: 0 0 6px; }
+          .mpg-form .mpg-sub { font-size: 15px; line-height: 1.5; color: #6B6B75; max-width: none; margin: 0 0 18px; }
+          .mpg-step .mpg-input { height: 52px; font-size: 17px; border-radius: 12px; padding: 10px 16px; }
+          .mpg-step .mpg-textarea { font-size: 16px; border-radius: 12px; padding: 12px 16px; }
+          .mpg-step .mpg-help, .mpg-step .mpg-error { font-size: 14px; }
+          .mpg-step .mpg-chip { padding: 10px 16px; font-size: 15px; }
+          .is-steps .mpg-submit { width: 100%; min-height: 52px; font-size: 18px; }
+          .mpg-back { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: #6B6B75; background: none; border: 0; padding: 12px 20px; margin-top: 6px; cursor: pointer; user-select: none; }
+          .mpg-back:hover { color: #2B2B33; }
+          .mpg-back:focus-visible { outline: 3px solid #4E8FD9; border-radius: 999px; }
+          @media (max-width: 480px) { .mpg-form-card { padding: 24px 20px 20px; } .news:has(.is-steps) { padding-left: 16px; padding-right: 16px; } }
           .mpg-success { display: none; text-align: center; padding: 28px 8px; font-family: 'Nunito', sans-serif; }
           .mpg-success h3 { font-family: 'Fredoka', sans-serif; color: #2B2B33; font-size: 22px; margin: 0 0 8px; }
           .mpg-success p { color: #6B6B75; margin: 0; line-height: 1.6; }
@@ -806,44 +828,46 @@
             <input type="hidden" name="_elapsed" value="">
             <input type="text" name="website" value="" tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px;">
 
-            <div class="mpg-field" data-field="name">
-              <label class="mpg-label" for="mpg-name">Your Name <span class="req">*</span></label>
-              <input class="mpg-input" id="mpg-name" name="q2_q2_textbox0" type="text">
-              <div class="mpg-help">Please share your full name. It helps us keep our community safe and trusted.</div>
-              <div class="mpg-error">Please enter your name.</div>
+            <div class="mpg-steps-head">
+              <div class="mpg-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mpg-count" aria-live="polite"></div>
             </div>
 
-            <div class="mpg-field">
-              <label class="mpg-label" for="mpg-ages">Child(ren)'s age(s)</label>
-              <input class="mpg-input" id="mpg-ages" name="q3_q3_textbox1" type="text">
-              <div class="mpg-help">List all children joining, e.g. 4 and 2</div>
+            <div class="mpg-step" data-step="email">
+              <div class="mpg-field" data-field="email">
+                <label class="mpg-q" for="mpg-email">What's your email?</label>
+                <p class="mpg-sub">We'll send you upcoming playdates and community news. It's free to join.</p>
+                <input class="mpg-input" id="mpg-email" name="q7_q7_email5" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com">
+                <div class="mpg-error">Please enter a valid email.</div>
+              </div>
             </div>
 
-            <div class="mpg-field">
-              <label class="mpg-label" for="mpg-hood">Neighborhood in SF or where do you live if not in SF?</label>
-              <input class="mpg-input" id="mpg-hood" name="q4_q4_textbox2" type="text">
+            <div class="mpg-step" data-step="name">
+              <div class="mpg-field" data-field="name">
+                <label class="mpg-q" for="mpg-name">What's your name?</label>
+                <p class="mpg-sub">Please share your full name. It helps us keep our community safe and trusted.</p>
+                <input class="mpg-input" id="mpg-name" name="q2_q2_textbox0" type="text" autocomplete="name" autocapitalize="words">
+                <div class="mpg-error">Please enter your name.</div>
+              </div>
             </div>
 
-            <div class="mpg-field">
-              <label class="mpg-label" for="mpg-interest">What made you interested in joining?</label>
-              <textarea class="mpg-textarea" id="mpg-interest" name="q5_q5_textarea3"></textarea>
+            <div class="mpg-step" data-step="family">
+              <h3 class="mpg-q">Tell us about your family</h3>
+              <p class="mpg-sub">Optional, but it helps us plan playdates near you.</p>
+              <div class="mpg-field">
+                <label class="mpg-label" for="mpg-ages">Your kids' ages</label>
+                <input class="mpg-input" id="mpg-ages" name="q3_q3_textbox1" type="text" placeholder="e.g. 4 and 2">
+              </div>
+              <div class="mpg-field">
+                <label class="mpg-label" for="mpg-hood">Your neighborhood, or your city if you're outside SF</label>
+                <input class="mpg-input" id="mpg-hood" name="q4_q4_textbox2" type="text">
+              </div>
             </div>
 
-            <div class="mpg-field">
-              <label class="mpg-label" for="mpg-phone">Phone number</label>
-              <input class="mpg-input" id="mpg-phone" name="q10_phoneNumber[full]" type="tel" placeholder="(000) 000-0000">
-              <div class="mpg-help">Enter your number if you'd like to join our WhatsApp group — we'll message you the invite there. Prefer email only? Leave this blank; you'll still get playgroup updates. We keep our community safe and spam-free.</div>
-            </div>
-
-            <div class="mpg-field" data-field="email">
-              <label class="mpg-label" for="mpg-email">Email address <span class="req">*</span></label>
-              <input class="mpg-input" id="mpg-email" name="q7_q7_email5" type="email">
-              <div class="mpg-help">Stay connected with our community and be the first to know about upcoming playdates, events, and updates.</div>
-              <div class="mpg-error">Please enter a valid email.</div>
-            </div>
-
-            <div class="mpg-field">
-              <span class="mpg-label">How did you hear about us?</span>
+            <div class="mpg-step" data-step="about">
+              <h3 class="mpg-q">How did you hear about us?</h3>
+              <p class="mpg-sub">Optional. Pick any that apply.</p>
+              <div class="mpg-field">
               <div class="mpg-chips">
                 <label><input type="checkbox" name="q8_q8_checkbox6[]" value="Website / Google search"><span class="mpg-chip">Website / Google search</span></label>
                 <label><input type="checkbox" name="q8_q8_checkbox6[]" value="Facebook group"><span class="mpg-chip">Facebook group</span></label>
@@ -854,6 +878,19 @@
                 <label><input type="checkbox" id="mpg-other-toggle"><span class="mpg-chip">Other</span></label>
               </div>
               <input class="mpg-input" id="mpg-other-text" name="q8_q8_checkbox6[other]" type="text" placeholder="How'd you find us?" disabled style="display:none; margin-top:10px;">
+              </div>
+              <div class="mpg-field">
+                <label class="mpg-label" for="mpg-interest">What made you interested in joining?</label>
+                <textarea class="mpg-textarea" id="mpg-interest" name="q5_q5_textarea3"></textarea>
+              </div>
+            </div>
+
+            <div class="mpg-step" data-step="whatsapp">
+              <div class="mpg-field">
+                <label class="mpg-q" for="mpg-phone">Want to join our WhatsApp group?</label>
+                <p class="mpg-sub">Add your number and we'll message you the invite there. Prefer email only? Leave this blank and you'll still get playdate updates.</p>
+                <input class="mpg-input" id="mpg-phone" name="q10_phoneNumber[full]" type="tel" autocomplete="tel" placeholder="(000) 000-0000">
+              </div>
             </div>
 
             <div class="mpg-turnstile" data-turnstile></div>
@@ -861,12 +898,13 @@
 
             <div class="mpg-submit-wrap">
               <button class="mpg-submit" type="submit">Join the Playgroup</button>
+              <button class="mpg-back" type="button">&larr; Back</button>
             </div>
           </form>
 
           <div class="mpg-success">
             <h3>Welcome — you're in! 👋</h3>
-            <p>We'll be in touch soon with playgroup updates. If you shared your number, watch for a WhatsApp message with your group invite.</p>
+            <p>We'll be in touch soon with playgroup updates.<span class="mpg-success-wa"> Watch for a WhatsApp message with your group invite.</span></p>
             <p style="margin-top:14px;"><a class="fw-all" href="/calendar" data-cal-placement="signup_success">While you wait, see what's on for families this week →</a></p>
           </div>
         </div>
@@ -905,6 +943,37 @@ window.mpgForms = (function () {
     widgets.forEach(function (w) { if (form.contains(w.el)) window.turnstile.reset(w.id); });
   }
 
+  // Turnstile tokens arrive a moment after load (or after a reset) and work once.
+  // Resolves when one is ready, or after 8s so the server can give the real answer.
+  function tokenReady(form) {
+    return configPromise.then(function (cfg) {
+      if (!cfg || !cfg.turnstileSiteKey) return;
+      return new Promise(function (resolve) {
+        var t0 = Date.now();
+        (function check() {
+          var input = form.querySelector('[name="cf-turnstile-response"]');
+          if ((input && input.value) || Date.now() - t0 > 8000) return resolve();
+          setTimeout(check, 150);
+        })();
+      });
+    });
+  }
+
+  // Saves the email from step 1, so a family that stops partway isn't lost.
+  // Runs in the background and never blocks or interrupts the signup.
+  var pendingStart = Promise.resolve();
+  function saveStart(form, email) {
+    pendingStart = pendingStart.then(function () { return tokenReady(form); }).then(function () {
+      var token = form.querySelector('[name="cf-turnstile-response"]');
+      var d = new FormData();
+      d.append('email', email);
+      d.append('website', form.querySelector('[name="website"]').value);
+      d.append('_elapsed', String(Date.now() - loadedAt));
+      d.append('cf-turnstile-response', token ? token.value : '');
+      return fetch('/api/signup-start', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    }).catch(function () {}).then(function () { try { resetWidget(form); } catch (e) {} });
+  }
+
   // opts: { endpoint, validate(form) -> bool, onSuccess(), onError(reason)?, button, errorEl }
   function attach(form, opts) {
     form.addEventListener('submit', function (e) {
@@ -913,7 +982,8 @@ window.mpgForms = (function () {
       if (!opts.validate()) return;
       form.querySelector('[name="_elapsed"]').value = String(Date.now() - loadedAt);
       opts.button.disabled = true;
-      fetch(opts.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      pendingStart.then(function () { return tokenReady(form); })
+        .then(function () { return fetch(opts.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (d) { return { status: r.status, data: d }; }); })
         .then(function (res) {
           if (res.data && res.data.ok) { opts.onSuccess(); return; }
@@ -933,7 +1003,7 @@ window.mpgForms = (function () {
     });
   }
 
-  return { attach: attach };
+  return { attach: attach, saveStart: saveStart };
 })();
 </script>
 
@@ -951,18 +1021,53 @@ window.mpgForms = (function () {
             var el = form.querySelector('.mpg-field[data-field="' + f + '"]');
             if (el) el.classList.toggle('invalid', bad);
           }
+
+          // ---- One question per screen, email first ----
+          var steps  = [].slice.call(form.querySelectorAll('.mpg-step'));
+          var button = form.querySelector('.mpg-submit');
+          var back   = form.querySelector('.mpg-back');
+          var current = 0, shownAt = 0, savedEmail = '';
+          function showStep(i, focus) {
+            current = i; shownAt = Date.now();
+            steps.forEach(function (el, n) { el.classList.toggle('current', n === i); });
+            form.querySelectorAll('.mpg-bar i').forEach(function (el, n) { el.classList.toggle('on', n <= i); });
+            form.querySelector('.mpg-count').textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+            button.textContent = i === steps.length - 1 ? 'Join the Playgroup' : 'Continue';
+            back.style.display = i ? 'inline-block' : 'none';
+            form.querySelector('.mpg-form-error').textContent = '';
+            if (focus) {
+              var first = steps[i].querySelector('input, textarea');
+              if (first) first.focus();
+            }
+          }
+          form.classList.add('is-steps');
+          showStep(0, false);
+          back.addEventListener('click', function () { if (current && !button.disabled) showStep(current - 1, true); });
+          function stepOk(step) {
+            var ok = true;
+            if (step === 'email') { ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.querySelector('#mpg-email').value.trim()); setInvalid('email', !ok); }
+            if (step === 'name')  { ok = form.querySelector('#mpg-name').value.trim().length > 0; setInvalid('name', !ok); }
+            if (!ok) steps[current].querySelector('.mpg-input').focus();
+            return ok;
+          }
+
           window.mpgForms.attach(form, {
             endpoint: '/api/signup',
-            button: form.querySelector('.mpg-submit'),
+            button: button,
             errorEl: form.querySelector('.mpg-form-error'),
+            // Runs on every Continue tap or Enter key. Returns true (send it) only from the last step.
             validate: function () {
-              var name  = form.querySelector('[name="q2_q2_textbox0"]').value.trim();
-              var email = form.querySelector('[name="q7_q7_email5"]').value.trim();
-              var nameOk  = name.length > 0;
-              var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-              setInvalid('name', !nameOk);
-              setInvalid('email', !emailOk);
-              return nameOk && emailOk;
+              if (Date.now() - shownAt < 400) return false; // double tap: don't skip a screen
+              var step = steps[current].getAttribute('data-step');
+              if (!stepOk(step)) return false;
+              if (current === steps.length - 1) return true;
+              if (step === 'email') {
+                var email = form.querySelector('#mpg-email').value.trim();
+                if (email !== savedEmail) { savedEmail = email; window.mpgForms.saveStart(form, email); }
+              }
+              try { window.mixpanel && window.mixpanel.track('signup_step_completed', { step: step, step_number: current + 1 }); } catch (e) {}
+              showStep(current + 1, true);
+              return false;
             },
             onSuccess: function () {
               // Fires only after the Worker has forwarded the signup to Jotform.
@@ -977,6 +1082,7 @@ window.mpgForms = (function () {
                   gave_child_ages: !!form.querySelector('#mpg-ages').value.trim()
                 });
               } catch (e) {}
+              if (!form.querySelector('#mpg-phone').value.trim()) success.querySelector('.mpg-success-wa').style.display = 'none';
               form.style.display = 'none';
               success.style.display = 'block';
             },
