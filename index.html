@@ -523,7 +523,7 @@
         <input type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Your email" aria-label="Your email" aria-describedby="heroJoinNote">
         <button type="submit">Join the community</button>
       </div>
-      <p class="hero-join-note" id="heroJoinNote" aria-live="polite">Free to join. Hear about upcoming playdates through our email newsletter and members-only WhatsApp group.</p>
+      <p class="hero-join-note" id="heroJoinNote" aria-live="polite">Free to join. Hear about upcoming playdates through our email newsletter and members-only group chat.</p>
     </form>
     <a class="hero-more" href="#events">See upcoming playdates</a>
   </div>
@@ -1140,7 +1140,7 @@ window.mpgForms = (function () {
             var email = hero.querySelector('input').value.trim();
             var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
             hero.classList.toggle('invalid', !ok);
-            document.getElementById('heroJoinNote').textContent = ok ? "Free to join. Hear about upcoming playdates through our email newsletter and members-only WhatsApp group." : 'Please enter a valid email.';
+            document.getElementById('heroJoinNote').textContent = ok ? "Free to join. Hear about upcoming playdates through our email newsletter and members-only group chat." : 'Please enter a valid email.';
             if (!ok) { hero.querySelector('input').focus(); return; }
             var card = document.querySelector('#signupForm .mpg-form-card');
             if (form.style.display !== 'none' && !button.disabled) {
