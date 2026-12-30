@@ -321,7 +321,7 @@ const FORMS = {
 };
 
 // Fields used only by the spam checks; never forwarded to Jotform.
-const INTERNAL_FIELDS = new Set(['website', '_elapsed', 'cf-turnstile-response', 'formID', 'simple_spc']);
+const INTERNAL_FIELDS = new Set(['website', '_elapsed', '_pass', 'cf-turnstile-response', 'formID', 'simple_spc']);
 const MIN_FILL_MS = 3000;
 const MAX_FIELD_LEN = 5000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -407,8 +407,24 @@ async function handleSignupStart(request, env) {
     if (!ok) return formJson({ ok: false, error: 'verification_failed' }, 403);
   }
   if (!env.ASK_BUDGET) return formJson({ ok: false, error: 'not_configured' }, 503);
-  await env.ASK_BUDGET.put(leadKey(email), new Date().toISOString(), { expirationTtl: 60 * 60 * 24 * 90 });
-  return formJson({ ok: true });
+  // The pass proves this visitor already did the human check, so finishing the
+  // signup doesn't ask again. It works for this email only, for 1 hour, and
+  // stops working once the signup is finished (the lead is deleted then).
+  const pass = crypto.randomUUID();
+  await env.ASK_BUDGET.put(leadKey(email), JSON.stringify({ at: new Date().toISOString(), pass }), {
+    expirationTtl: 60 * 60 * 24 * 90,
+  });
+  return formJson({ ok: true, pass });
+}
+
+async function hasValidPass(env, email, pass) {
+  if (!env.ASK_BUDGET || !/^[0-9a-f-]{36}$/.test(pass)) return false;
+  try {
+    const lead = JSON.parse(await env.ASK_BUDGET.get(leadKey(email)));
+    return !!lead && lead.pass === pass && Date.now() - Date.parse(lead.at) < 60 * 60 * 1000;
+  } catch (err) {
+    return false;
+  }
 }
 
 // Answers from the "you're in" screen, stored as about:<email> in the same
@@ -466,8 +482,12 @@ async function handleFormPost(request, env, formName) {
   // 4. Links in the name field are a classic spam signature.
   if (URL_RE.test((data.get(cfg.nameField) || '').toString())) return silentDrop(request, formName, 'url_in_name');
 
-  // 5. Cloudflare Turnstile (only once the secret is configured).
-  if (env.TURNSTILE_SECRET) {
+  // 5. Cloudflare Turnstile (only once the secret is configured), unless this
+  //    visitor already passed it in step 1 of the signup.
+  const passed =
+    formName === 'signup' &&
+    (await hasValidPass(env, data.get(cfg.emailField), (data.get('_pass') || '').toString()));
+  if (env.TURNSTILE_SECRET && !passed) {
     const ok = await verifyTurnstile(
       (data.get('cf-turnstile-response') || '').toString(),
       env.TURNSTILE_SECRET,
