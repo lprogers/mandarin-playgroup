@@ -12,7 +12,9 @@
  *   $mp_web_page_view            automatic (includes UTM params + referrer)
  *   join_cta_clicked             any "Join the community" link (#newsletter)
  *   signup_form_started          first interaction with the signup form
+ *   signup_step_completed        each signup screen passed: email, name, family (index.html)
  *   signup_form_submitted        signup forwarded to JotForm by the Worker (index.html)
+ *   signup_about_submitted       optional questions answered after signup, with heard_about (index.html)
  *   signup_form_failed           signup rejected or errored, with reason (index.html)
  *   contact_form_submitted       contact form forwarded to JotForm (index.html)
  *   playdate_rsvp_clicked        click-out to a Partiful event
